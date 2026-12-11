@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Greiner Landscaping | Design preview</title>
+<style>
+  :root {
+    --ink: #1c2a22;
+    --body: #46544b;
+    --green: #24523a;
+    --green-deep: #173727;
+    --leaf: #7fa650;
+    --sand: #f5f1e8;
+    --stone: #e4decf;
+    --line: #d9d3c3;
+    --white: #ffffff;
+    --accent: #c9742b;
+    --accent-dark: #a95d1d;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+    background: var(--sand);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); color: var(--ink); font-weight: 400; margin: 0; }
+  p { margin: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Preview bar */
+  .preview-bar {
+    background: #111;
+    color: #f2f2f2;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 7px 16px;
+  }
+
+  /* Header */
+  header.site {
+    background: var(--sand);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .mark {
+    width: 38px; height: 38px;
+    border-radius: 50% 50% 50% 4px;
+    background: var(--green);
+    position: relative;
+    flex: none;
+  }
+  .mark::after {
+    content: "";
+    position: absolute;
+    left: 11px; bottom: 9px;
+    width: 20px; height: 2px;
+    background: var(--sand);
+    transform: rotate(-45deg);
+    transform-origin: left center;
+  }
+  .brand-name { font-family: var(--serif); font-size: 21px; color: var(--ink); line-height: 1.1; }
+  .brand-sub { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--body); margin-top: 3px; }
+  nav.links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--ink); }
+  nav.links a:hover { color: var(--green); }
+  .phone-link { font-weight: 600; white-space: nowrap; }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 26px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .btn:hover, .btn:focus { background: var(--accent-dark); }
+  .btn.small { padding: 10px 18px; font-size: 15px; }
+
+  /* Hero */
+  .hero { background: var(--green-deep); color: #dfe8df; overflow: hidden; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero h1 { color: var(--white); font-size: 54px; line-height: 1.08; letter-spacing: -0.01em; }
+  .hero p.lead { font-size: 19px; margin-top: 22px; max-width: 30em; color: #cfdacf; }
+  .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .hero-actions .or { font-size: 15px; color: #cfdacf; }
+  .hero-actions .or a { color: var(--white); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
+
+  /* Hero art: plain CSS shapes standing in for a photo */
+  .art {
+    position: relative;
+    height: 360px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #2f6a4b 0%, #2a5f43 55%, #3d7a4a 55%, #3d7a4a 100%);
+    overflow: hidden;
+  }
+  .art .sun { position: absolute; top: 38px; right: 46px; width: 64px; height: 64px; border-radius: 50%; background: #e9c46a; opacity: 0.9; }
+  .art .hill { position: absolute; bottom: 120px; left: -10%; width: 80%; height: 180px; border-radius: 50%; background: #3a7a55; }
+  .art .hill.two { left: 40%; width: 85%; bottom: 105px; background: #2f6f4c; }
+  .art .tree { position: absolute; bottom: 150px; width: 0; height: 0; border-left: 26px solid transparent; border-right: 26px solid transparent; border-bottom: 84px solid #1d4a33; }
+  .art .tree.a { left: 12%; }
+  .art .tree.b { left: 24%; bottom: 158px; border-left-width: 20px; border-right-width: 20px; border-bottom-width: 64px; }
+  .art .shrub { position: absolute; bottom: 132px; width: 70px; height: 46px; border-radius: 50% 50% 46% 46%; background: #86ad57; }
+  .art .shrub.a { right: 12%; }
+  .art .shrub.b { right: 27%; width: 52px; height: 36px; background: #6e9a4a; }
+  .art .path { position: absolute; bottom: 0; left: 50%; width: 220px; height: 162px; margin-left: -110px; background: #d8cdb4; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+  .art .paver { position: absolute; left: 50%; height: 2px; background: #bfb295; }
+  .art .paver.p1 { bottom: 40px; width: 176px; margin-left: -88px; }
+  .art .paver.p2 { bottom: 82px; width: 130px; margin-left: -65px; }
+  .art .paver.p3 { bottom: 122px; width: 88px; margin-left: -44px; }
+
+  /* Fact strip */
+  .facts { background: var(--white); border-bottom: 1px solid var(--line); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .fact { padding: 26px 20px; text-align: center; border-left: 1px solid var(--line); }
+  .fact:first-child { border-left: 0; }
+  .fact strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--ink); }
+  .fact span { font-size: 14px; }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  .section-head { max-width: 640px; margin-bottom: 44px; }
+  .section-head h2 { font-size: 36px; line-height: 1.15; }
+  .section-head p { margin-top: 14px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .card-top { height: 120px; position: relative; }
+  .card-top.land { background: #3d7a4a; }
+  .card-top.land::before { content: ""; position: absolute; left: 28px; bottom: 0; width: 90px; height: 56px; border-radius: 50% 50% 0 0; background: #86ad57; }
+  .card-top.land::after { content: ""; position: absolute; left: 96px; bottom: 0; width: 120px; height: 78px; border-radius: 50% 50% 0 0; background: #2a5f43; }
+  .card-top.snow { background: #5d7f95; }
+  .card-top.snow::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: #eef3f6; border-radius: 60% 40% 0 0 / 100% 100% 0 0; }
+  .card-top.snow::after { content: ""; position: absolute; top: 26px; left: 36px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 60px 14px 0 #fff, 130px -6px 0 #fff, 200px 20px 0 #fff, 260px 2px 0 #fff, 96px 40px 0 #fff, 170px 44px 0 #fff; }
+  .card-body { padding: 30px 30px 34px; }
+  .card h3 { font-size: 26px; }
+  .card p { margin-top: 12px; }
+  .card ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .card li { font-size: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 100px; padding: 5px 14px; color: var(--ink); }
+
+  /* Why */
+  .why { background: var(--stone); }
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+  .why-item { display: flex; gap: 18px; padding: 24px 0; border-top: 1px solid #cfc8b6; }
+  .why-num { font-family: var(--serif); font-size: 22px; color: var(--green); flex: none; width: 34px; }
+  .why-item h3 { font-family: var(--sans); font-size: 17px; font-weight: 600; }
+  .why-item p { font-size: 16px; margin-top: 4px; }
+
+  /* Area */
+  .area .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .area h2 { font-size: 36px; line-height: 1.15; }
+  .area p { margin-top: 14px; }
+  .map {
+    height: 260px; border-radius: 10px; position: relative; overflow: hidden;
+    background:
+      linear-gradient(90deg, transparent 49.6%, var(--line) 49.6%, var(--line) 50.4%, transparent 50.4%),
+      linear-gradient(0deg, transparent 49.4%, var(--line) 49.4%, var(--line) 50.6%, transparent 50.6%),
+      var(--white);
+    border: 1px solid var(--line);
+  }
+  .map .ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; border: 1px dashed #9db59f; transform: translate(-50%, -50%); }
+  .map .ring.r1 { width: 110px; height: 110px; }
+  .map .ring.r2 { width: 220px; height: 220px; }
+  .map .ring.r3 { width: 340px; height: 340px; }
+  .map .pin { position: absolute; top: 50%; left: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(201,116,43,0.2); }
+  .map .label { position: absolute; top: calc(50% + 18px); left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 600; color: var(--ink); background: var(--white); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+
+  /* Contact */
+  .contact { background: var(--green-deep); color: #cfdacf; }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .contact h2 { color: var(--white); font-size: 40px; line-height: 1.12; }
+  .contact p.lead { margin-top: 14px; max-width: 28em; }
+  .contact .btn { margin-top: 30px; }
+  .details { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 28px; }
+  .detail { padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+  .detail:first-child { border-top: 0; }
+  .detail dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leaf); font-weight: 600; }
+  .detail dd { margin: 4px 0 0; font-size: 18px; color: var(--white); }
+  .detail dd a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.35); }
+  dl { margin: 0; }
+
+  footer { background: #10281c; color: #9fb0a3; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  /* Phone and tablet */
+  @media (max-width: 860px) {
+    body { font-size: 16px; }
+    nav.links a.hide-sm { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 52px; padding-bottom: 52px; }
+    .hero h1 { font-size: 38px; }
+    .hero p.lead { font-size: 17px; }
+    .art { height: 220px; }
+    .art .hill { bottom: 70px; height: 130px; }
+    .art .hill.two { bottom: 60px; }
+    .art .tree { bottom: 92px; }
+    .art .tree.b { bottom: 98px; }
+    .art .shrub { bottom: 80px; }
+    .art .path { height: 100px; width: 160px; margin-left: -80px; }
+    .art .paver.p1 { bottom: 26px; width: 126px; margin-left: -63px; }
+    .art .paver.p2 { bottom: 52px; width: 94px; margin-left: -47px; }
+    .art .paver.p3 { bottom: 76px; width: 66px; margin-left: -33px; }
+    section { padding: 56px 0; }
+    .section-head h2, .area h2 { font-size: 28px; }
+    .contact h2 { font-size: 30px; }
+    .services, .why-grid, .area .wrap, .contact .wrap { grid-template-columns: 1fr; }
+    .area .wrap, .contact .wrap { gap: 32px; }
+    .facts .wrap { grid-template-columns: 1fr; padding: 0 24px; }
+    .fact { border-left: 0; border-top: 1px solid var(--line); padding: 18px 0; }
+    .fact:first-child { border-top: 0; }
+    .card-body { padding: 24px 22px 28px; }
+  }
+  @media (max-width: 480px) {
+    .brand-sub { display: none; }
+    .brand-name { font-size: 18px; }
+    .mark { width: 32px; height: 32px; }
+    .mark::after { left: 9px; bottom: 8px; width: 17px; }
+    .hero h1 { font-size: 32px; }
+    .hero-actions .btn { width: 100%; text-align: center; }
+    .contact .btn { width: 100%; text-align: center; }
+    .details { padding: 4px 20px; }
+    .detail dd { font-size: 17px; word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Design preview for Greiner Landscaping. Not a live website.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Greiner Landscaping, top of page">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-name">Greiner Landscaping<span class="brand-sub">Columbus, Ohio &middot; Since 1979</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-sm" href="#services">Services</a>
+      <a class="hide-sm" href="#why">Why Greiner</a>
+      <a class="hide-sm" href="#area">Service area</a>
+      <a class="hide-sm phone-link" href="tel:+16142065261">(614) 206-5261</a>
+      <a class="btn small" href="mailto:mark@greinerlandscaping.com?subject=Quote%20request">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Landscaping and snow removal</p>
+        <h1>Creating beautiful spaces since 1979.</h1>
+        <p class="lead">Landscape design, installation and maintenance, plus snow and ice management, for residential and commercial clients across central Ohio.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:mark@greinerlandscaping.com?subject=Quote%20request">Request a quote</a>
+          <span class="or">or call <a href="tel:+16142065261">(614) 206-5261</a></span>
+        </div>
+      </div>
+      <div class="art" role="img" aria-label="Illustration of a garden path with trees and shrubs">
+        <span class="sun"></span>
+        <span class="hill"></span>
+        <span class="hill two"></span>
+        <span class="tree a"></span>
+        <span class="tree b"></span>
+        <span class="shrub a"></span>
+        <span class="shrub b"></span>
+        <span class="path"></span>
+        <span class="paver p1"></span>
+        <span class="paver p2"></span>
+        <span class="paver p3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><strong>Since 1979</strong><span>Serving the central Ohio region</span></div>
+      <div class="fact"><strong>Free estimates</strong><span>Contact us and we will take a look</span></div>
+      <div class="fact"><strong>24 hour coverage</strong><span>Snow and ice management</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Two things, done properly.</h2>
+        <p>Whether big or small, we look forward to handling all of your landscape and hardscape needs, and to keeping your property clear through the winter.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <div class="card-top land" aria-hidden="true"></div>
+          <div class="card-body">
+            <h3>Landscaping</h3>
+            <p>A full suite of services from design through installation and maintenance, for landscape and hardscape projects of any size.</p>
+            <ul>
+              <li>Design</li>
+              <li>Installation</li>
+              <li>Maintenance</li>
+              <li>Patios, walkways and walls</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top snow" aria-hidden="true"></div>
+          <div class="card-body">
+            <h3>Snow and ice management</h3>
+            <p>24 hour coverage and customizable plans for commercial properties of all sizes.</p>
+            <ul>
+              <li>Plowing</li>
+              <li>De-icing</li>
+              <li>Sidewalk clearing</li>
+              <li>Customizable plans</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Our unique advantage</h2>
+        <p>Plant knowledge, a designer's eye and a nursery of our own.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-num">01</span>
+          <div><h3>Horticulture degree from Ohio State</h3><p>Educated at Ohio State University with a degree in horticulture.</p></div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">02</span>
+          <div><h3>New and unique plants</h3><p>Knowledgeable of new and unique perennials, ornamental shrubs and trees.</p></div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">03</span>
+          <div><h3>Structure as well as planting</h3><p>Creative use of structural landscape elements such as patios, walkways and walls.</p></div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">04</span>
+          <div><h3>Locally based</h3><p>A deep understanding of local climatology and plant hardiness tolerances.</p></div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">05</span>
+          <div><h3>Our own private nursery</h3><p>We stock our own selection of new and unique plants.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="wrap">
+      <div>
+        <h2>Proud to serve the central Ohio region.</h2>
+        <p>We are based in Columbus at 326 East Deshler Ave. and work with residential and commercial clients across central Ohio.</p>
+      </div>
+      <div class="map" role="img" aria-label="Simple diagram showing Columbus at the centre of the service area">
+        <span class="ring r3"></span>
+        <span class="ring r2"></span>
+        <span class="ring r1"></span>
+        <span class="pin"></span>
+        <span class="label">Columbus, OH</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Contact us for a free estimate.</h2>
+        <p class="lead">Tell us about your property and what you have in mind. Email is the quickest way to send details, or call if you would rather talk it through.</p>
+        <a class="btn" href="mailto:mark@greinerlandscaping.com?subject=Quote%20request">Request a quote</a>
+      </div>
+      <div class="details">
+        <dl>
+          <div class="detail"><dt>Phone</dt><dd><a href="tel:+16142065261">(614) 206-5261</a></dd></div>
+          <div class="detail"><dt>Email</dt><dd><a href="mailto:mark@greinerlandscaping.com">mark@greinerlandscaping.com</a></dd></div>
+          <div class="detail"><dt>Address</dt><dd>326 East Deshler Ave.<br>Columbus, OH 43206</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Greiner Landscaping &middot; 326 East Deshler Ave., Columbus, OH 43206</span>
+    <span>(614) 206-5261 &middot; mark@greinerlandscaping.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
