@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Integrated Electric &amp; Security | Design preview</title>
+<style>
+  :root {
+    --ink: #111a2b;
+    --body: #4a5568;
+    --navy: #0f1b33;
+    --navy-2: #172746;
+    --navy-line: #2a3b5e;
+    --volt: #f5b700;
+    --volt-dark: #d99f00;
+    --blue: #2f6fed;
+    --paper: #f6f7f9;
+    --line: #dfe3ea;
+    --white: #ffffff;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { color: var(--ink); font-weight: 700; margin: 0; letter-spacing: -0.015em; }
+  p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Preview bar */
+  .preview-bar {
+    background: #000;
+    color: #f2f2f2;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 7px 16px;
+  }
+
+  /* Utility strip */
+  .util { background: var(--navy); color: #b8c3d9; font-size: 14px; }
+  .util .wrap { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .util a { text-decoration: none; color: var(--white); }
+
+  /* Header */
+  header.site { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .mark { width: 40px; height: 40px; border-radius: 8px; background: var(--navy); display: grid; place-items: center; flex: none; }
+  .mark svg { width: 20px; height: 24px; }
+  .brand-name { font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+  .brand-sub { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--body); margin-top: 2px; }
+  nav.links { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--ink); }
+  nav.links a:hover { color: var(--blue); }
+
+  .btn {
+    display: inline-block;
+    background: var(--volt);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 26px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .btn:hover, .btn:focus { background: var(--volt-dark); }
+  .btn.small { padding: 10px 18px; font-size: 15px; }
+  .btn.ghost { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.4); }
+  .btn.ghost:hover, .btn.ghost:focus { background: rgba(255,255,255,0.08); }
+
+  /* Hero */
+  .hero { background: var(--navy); color: #c5cfe2; position: relative; overflow: hidden; }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 96px; }
+  .eyebrow { display: inline-block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--volt); margin-bottom: 18px; }
+  .hero h1 { color: var(--white); font-size: 52px; line-height: 1.07; }
+  .hero h1 em { font-style: normal; color: var(--volt); }
+  .hero p.lead { font-size: 19px; margin-top: 22px; max-width: 31em; }
+  .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* Hero art: inline SVG standing in for a photo */
+  .panel { background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 12px; padding: 22px; }
+  .panel svg { display: block; width: 100%; height: auto; }
+
+  /* Fact strip */
+  .facts { background: var(--volt); color: var(--ink); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .fact { padding: 22px 20px; border-left: 1px solid rgba(17,26,43,0.18); }
+  .fact:first-child { border-left: 0; padding-left: 0; }
+  .fact strong { display: block; font-size: 20px; line-height: 1.25; }
+  .fact span { font-size: 14px; }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .section-head { max-width: 680px; margin-bottom: 44px; }
+  .section-head h2 { font-size: 36px; line-height: 1.15; }
+  .section-head p { margin-top: 14px; }
+  .kicker { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 26px 24px 28px; }
+  .card:nth-child(2) { border-top-color: var(--blue); }
+  .card:nth-child(3) { border-top-color: var(--volt); }
+  .card:nth-child(4) { border-top-color: #5b6b8a; }
+  .icon { width: 44px; height: 44px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; margin-bottom: 18px; }
+  .icon svg { width: 24px; height: 24px; }
+  .card h3 { font-size: 21px; }
+  .card p { font-size: 15px; margin-top: 8px; }
+  .card ul { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
+  .card li { font-size: 15px; color: var(--ink); padding: 9px 0 9px 22px; border-bottom: 1px solid var(--line); position: relative; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 9px; height: 5px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+
+  /* Why */
+  .why { background: var(--navy); }
+  .why .section-head h2 { color: var(--white); }
+  .why .section-head p { color: #b8c3d9; }
+  .why .kicker { color: var(--volt); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .why-item { background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 8px; padding: 26px 24px; }
+  .why-item h3 { color: var(--white); font-size: 18px; }
+  .why-item p { color: #b8c3d9; font-size: 16px; margin-top: 8px; }
+  .why-item .bar { width: 32px; height: 4px; background: var(--volt); border-radius: 2px; margin-bottom: 18px; }
+
+  /* Area */
+  .area .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+  .area h2 { font-size: 36px; line-height: 1.15; }
+  .area p { margin-top: 14px; }
+  .towns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .towns li { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px 12px 34px; font-size: 15px; font-weight: 600; color: var(--ink); position: relative; }
+  .towns li::before { content: ""; position: absolute; left: 14px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: var(--volt); }
+  .towns li.home::before { background: var(--blue); box-shadow: 0 0 0 4px rgba(47,111,237,0.18); }
+
+  /* Contact */
+  .contact { background: var(--white); border-top: 1px solid var(--line); }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .contact h2 { font-size: 40px; line-height: 1.12; }
+  .contact p.lead { margin-top: 14px; max-width: 28em; }
+  .contact-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn.dark { background: var(--navy); color: var(--white); }
+  .btn.dark:hover, .btn.dark:focus { background: var(--navy-2); }
+  dl { margin: 0; }
+  .details { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--volt); border-radius: 8px; padding: 6px 28px; }
+  .detail { padding: 16px 0; border-top: 1px solid var(--line); }
+  .detail:first-child { border-top: 0; }
+  .detail dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--body); font-weight: 700; }
+  .detail dd { margin: 4px 0 0; font-size: 18px; color: var(--ink); font-weight: 600; }
+  .detail dd a { text-decoration: none; border-bottom: 1px solid #b9c1d0; }
+
+  footer { background: #0a1324; color: #93a0b8; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  /* Phone and tablet */
+  @media (max-width: 980px) {
+    .services { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    body { font-size: 16px; }
+    nav.links a.hide-sm { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 52px; padding-bottom: 56px; }
+    .hero h1 { font-size: 38px; }
+    .hero p.lead { font-size: 17px; }
+    section { padding: 56px 0; }
+    .section-head h2, .area h2 { font-size: 28px; }
+    .contact h2 { font-size: 30px; }
+    .area .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .facts .wrap { grid-template-columns: 1fr; }
+    .fact { border-left: 0; border-top: 1px solid rgba(17,26,43,0.18); padding: 16px 0; }
+    .fact:first-child { border-top: 0; }
+    .towns { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .services, .why-grid { grid-template-columns: 1fr; }
+    .util .hours { display: none; }
+    .brand-sub { display: none; }
+    .brand-name { font-size: 16px; }
+    .mark { width: 34px; height: 34px; }
+    .hero h1 { font-size: 32px; }
+    .hero-actions .btn, .contact-actions .btn { width: 100%; text-align: center; }
+    .details { padding: 4px 20px; }
+    .detail dd { font-size: 17px; word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Design preview for Integrated Electric &amp; Security. Not a live website.</div>
+
+<div class="util">
+  <div class="wrap">
+    <span class="hours">Monday to Friday, 8:00 to 5:30 PM</span>
+    <span><a href="tel:+19134410203">913-441-0203</a> &nbsp;|&nbsp; <a href="mailto:info@integratedesav.com">info@integratedesav.com</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Integrated Electric and Security, top of page">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 20 24"><path d="M12 0 L1 14 H8 L6 24 L19 9 H11 Z" fill="#f5b700"/></svg>
+      </span>
+      <span class="brand-name">Integrated Electric &amp; Security<span class="brand-sub">Shawnee, KS</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-sm" href="#services">Services</a>
+      <a class="hide-sm" href="#why">About us</a>
+      <a class="hide-sm" href="#area">Service area</a>
+      <a class="btn small" href="tel:+19134410203">Call 913-441-0203</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Electric, security, audio and video</span>
+        <h1>Your project, from <em>concept to completion</em>.</h1>
+        <p class="lead">Integrated Electric of Shawnee, KS is an electrical contracting firm for residential, commercial and industrial customers. We also install security systems, audio and video, and whole house automation.</p>
+        <div class="hero-actions">
+          <a class="btn" href="tel:+19134410203">Call 913-441-0203</a>
+          <a class="btn ghost" href="mailto:info@integratedesav.com?subject=Service%20request">Email us</a>
+        </div>
+      </div>
+      <div class="panel" role="img" aria-label="Illustration of an electrical panel with wiring running to a light, a camera, a speaker and a thermostat">
+        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="40" width="120" height="240" rx="8" fill="#0f1b33" stroke="#3a4d76" stroke-width="2"/>
+          <rect x="40" y="60" width="38" height="22" rx="3" fill="#f5b700"/>
+          <rect x="90" y="60" width="38" height="22" rx="3" fill="#2a3b5e"/>
+          <rect x="40" y="96" width="38" height="22" rx="3" fill="#2a3b5e"/>
+          <rect x="90" y="96" width="38" height="22" rx="3" fill="#f5b700"/>
+          <rect x="40" y="132" width="38" height="22" rx="3" fill="#f5b700"/>
+          <rect x="90" y="132" width="38" height="22" rx="3" fill="#2a3b5e"/>
+          <rect x="40" y="168" width="38" height="22" rx="3" fill="#2a3b5e"/>
+          <rect x="90" y="168" width="38" height="22" rx="3" fill="#f5b700"/>
+          <rect x="40" y="204" width="38" height="22" rx="3" fill="#2f6fed"/>
+          <rect x="90" y="204" width="38" height="22" rx="3" fill="#2a3b5e"/>
+          <rect x="40" y="240" width="88" height="22" rx="3" fill="#2a3b5e"/>
+          <g fill="none" stroke="#f5b700" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M144 71 H220 V56 H300"/>
+            <path d="M144 107 H240 V128 H300"/>
+            <path d="M144 179 H240 V200 H300"/>
+          </g>
+          <path d="M144 215 H220 V272 H300" fill="none" stroke="#2f6fed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#f5b700">
+            <circle cx="220" cy="71" r="4"/><circle cx="240" cy="107" r="4"/><circle cx="240" cy="179" r="4"/>
+          </g>
+          <circle cx="220" cy="215" r="4" fill="#2f6fed"/>
+          <!-- light -->
+          <rect x="300" y="28" width="72" height="56" rx="8" fill="#0f1b33" stroke="#3a4d76" stroke-width="2"/>
+          <circle cx="336" cy="52" r="11" fill="#f5b700"/>
+          <rect x="330" y="63" width="12" height="8" rx="2" fill="#8a97b3"/>
+          <!-- camera -->
+          <rect x="300" y="100" width="72" height="56" rx="8" fill="#0f1b33" stroke="#3a4d76" stroke-width="2"/>
+          <rect x="316" y="118" width="30" height="20" rx="4" fill="#8a97b3"/>
+          <path d="M346 124 L358 118 V138 L346 132 Z" fill="#8a97b3"/>
+          <circle cx="331" cy="128" r="5" fill="#0f1b33"/>
+          <!-- speaker -->
+          <rect x="300" y="172" width="72" height="56" rx="8" fill="#0f1b33" stroke="#3a4d76" stroke-width="2"/>
+          <rect x="322" y="182" width="28" height="36" rx="4" fill="#8a97b3"/>
+          <circle cx="336" cy="206" r="7" fill="#0f1b33"/>
+          <circle cx="336" cy="190" r="3" fill="#0f1b33"/>
+          <!-- thermostat -->
+          <rect x="300" y="244" width="72" height="56" rx="8" fill="#0f1b33" stroke="#3a4d76" stroke-width="2"/>
+          <circle cx="336" cy="272" r="16" fill="none" stroke="#2f6fed" stroke-width="4"/>
+          <path d="M336 272 L345 263" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><strong>Founded in 2005</strong><span>By Larry Frost, in Shawnee, KS</span></div>
+      <div class="fact"><strong>Johnson and Douglas Counties</strong><span>Plus the Kansas City area</span></div>
+      <div class="fact"><strong>Monday to Friday</strong><span>8:00 to 5:30 PM</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Services</p>
+        <h2>Four trades under one roof.</h2>
+        <p>Our services include but are not limited to the work below. If you do not see what you need, call and ask.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 1 L4 14 H11 L9 23 L20 9 H13 Z" fill="#0f1b33"/></svg></div>
+          <h3>Electrical</h3>
+          <p>Commercial, tenant finish, residential, remodel and new construction.</p>
+          <ul>
+            <li>Service upgrades and panel changes</li>
+            <li>Lighting control</li>
+            <li>Landscape lighting</li>
+            <li>Pool and spa wiring</li>
+            <li>Ceiling fan wiring and installation</li>
+            <li>Generator wiring and installation</li>
+            <li>Service, repair and troubleshooting</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 L20 5 V11 C20 16.5 16.5 20.5 12 22 C7.500 20.5 4 16.5 4 11 V5 Z" fill="#2f6fed"/></svg></div>
+          <h3>Security</h3>
+          <p>Commercial and residential burglary, fire and hold-up systems.</p>
+          <ul>
+            <li>24 hour monitoring</li>
+            <li>CCTV, analog and high definition</li>
+            <li>Access control with card readers or biometric</li>
+            <li>Magnetic locks and electric strikes</li>
+            <li>Security lighting</li>
+            <li>Smart phone and web enabled options</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2" fill="#0f1b33"/><rect x="8" y="19" width="8" height="2" rx="1" fill="#f5b700"/><path d="M10 7.500 L15 10.500 L10 13.500 Z" fill="#f5b700"/></svg></div>
+          <h3>Audio and video</h3>
+          <p>Home and commercial sound and picture, from one room to many zones.</p>
+          <ul>
+            <li>Home theaters</li>
+            <li>Whole house audio</li>
+            <li>Landscape audio</li>
+            <li>Conference rooms</li>
+            <li>Commercial audio for gyms and restaurants</li>
+            <li>Video walls and commercial signage</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 L22 12 H19 V21 H5 V12 H2 Z" fill="#5b6b8a"/><circle cx="12" cy="15" r="3" fill="#ffffff"/></svg></div>
+          <h3>Whole house automation</h3>
+          <p>Your systems under one user interface, on site or while you are away.</p>
+          <ul>
+            <li>iOS and Android integration</li>
+            <li>Lighting and thermostat control</li>
+            <li>Shades, blinds and curtains</li>
+            <li>Irrigation and fireplace control</li>
+            <li>Gate and garage door control</li>
+            <li>Security system and CCTV integration</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">About us</p>
+        <h2>One company for the wiring and everything that runs on it.</h2>
+        <p>Integrated Electric and Integrated Security was founded by Larry Frost in 2005. Here is how we work.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="bar"></div>
+          <h3>Concept to completion</h3>
+          <p>We take your project from the first idea through to the finished installation.</p>
+        </div>
+        <div class="why-item">
+          <div class="bar"></div>
+          <h3>A consultant at every step</h3>
+          <p>Our salespeople offer information, advice and education, so when you decide to buy you know what is right for you and why.</p>
+        </div>
+        <div class="why-item">
+          <div class="bar"></div>
+          <h3>We train you on it</h3>
+          <p>We will train you and your family members on how everything works.</p>
+        </div>
+        <div class="why-item">
+          <div class="bar"></div>
+          <h3>Electricians dispatched daily</h3>
+          <p>Our service department sends skilled electricians out every day for small installations and troubleshooting.</p>
+        </div>
+        <div class="why-item">
+          <div class="bar"></div>
+          <h3>Homes, businesses and industry</h3>
+          <p>We are electrical installers for residential, commercial and industrial customers.</p>
+        </div>
+        <div class="why-item">
+          <div class="bar"></div>
+          <h3>New builds and existing buildings</h3>
+          <p>We provide services for both new construction and existing markets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Service area</p>
+        <h2>Serving all of Johnson and Douglas Counties.</h2>
+        <p>We are based in Shawnee, KS and work across the Kansas and Missouri region, including the towns listed here.</p>
+      </div>
+      <ul class="towns">
+        <li class="home">Shawnee</li>
+        <li>Overland Park</li>
+        <li>Kansas City</li>
+        <li>Bonner Springs</li>
+        <li>Olathe</li>
+        <li>Gardner</li>
+        <li>Lawrence</li>
+        <li>Lansing</li>
+        <li>Leavenworth</li>
+        <li>Leawood</li>
+        <li>Lees Summit</li>
+        <li>Raytown</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Contact us</p>
+        <h2>Tell us what you need wired, secured or connected.</h2>
+        <p class="lead">Call during office hours, or email the details and we will get back to you.</p>
+        <div class="contact-actions">
+          <a class="btn" href="tel:+19134410203">Call 913-441-0203</a>
+          <a class="btn dark" href="mailto:info@integratedesav.com?subject=Service%20request">Email us</a>
+        </div>
+      </div>
+      <div class="details">
+        <dl>
+          <div class="detail"><dt>Phone</dt><dd><a href="tel:+19134410203">913-441-0203</a></dd></div>
+          <div class="detail"><dt>Second line</dt><dd><a href="tel:+17854231050">785-423-1050</a></dd></div>
+          <div class="detail"><dt>Email</dt><dd><a href="mailto:info@integratedesav.com">info@integratedesav.com</a></dd></div>
+          <div class="detail"><dt>Location</dt><dd>Shawnee, KS 66226</dd></div>
+          <div class="detail"><dt>Hours</dt><dd>Monday to Friday, 8:00 to 5:30 PM</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Integrated Electric &amp; Security &middot; Shawnee, KS 66226</span>
+    <span>913-441-0203 &middot; info@integratedesav.com</span>
+  </div>
+</footer>
+
+</body>
+</html>

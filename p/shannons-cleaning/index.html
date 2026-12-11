@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shannon's Cleaning Service | Design preview</title>
+<style>
+  :root {
+    --ink: #12303a;
+    --body: #4a5f66;
+    --teal: #0f7c86;
+    --teal-deep: #0a5961;
+    --aqua: #dff3f2;
+    --mist: #f4fafa;
+    --line: #d3e6e6;
+    --white: #ffffff;
+    --sun: #f6c445;
+    --sun-dark: #e3ae22;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { color: var(--ink); font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  /* Preview bar */
+  .preview-bar {
+    background: #111;
+    color: #f2f2f2;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 7px 16px;
+  }
+
+  /* Header */
+  header.site {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand svg { flex: none; }
+  .brand-name { font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.15; letter-spacing: -0.01em; }
+  .brand-sub { display: block; font-size: 12px; font-weight: 400; color: var(--body); letter-spacing: 0; margin-top: 2px; }
+  nav.links { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--ink); }
+  nav.links a:hover { color: var(--teal); }
+  .phone-link { font-weight: 700; white-space: nowrap; }
+
+  .btn {
+    display: inline-block;
+    background: var(--sun);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 28px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .btn:hover, .btn:focus { background: var(--sun-dark); }
+  .btn.small { padding: 10px 20px; font-size: 15px; }
+  .btn.ghost { background: transparent; border: 2px solid var(--teal); color: var(--teal-deep); padding: 12px 26px; }
+  .btn.ghost:hover, .btn.ghost:focus { background: var(--aqua); }
+
+  /* Hero */
+  .hero { background: var(--aqua); overflow: hidden; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--white);
+    color: var(--teal-deep);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: 52px; line-height: 1.06; }
+  .hero p.lead { font-size: 19px; margin-top: 20px; max-width: 30em; }
+  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-art { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }
+
+  /* Promise strip */
+  .promise { background: var(--teal-deep); color: #d5eeee; }
+  .promise .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .promise div { padding: 22px 16px; text-align: center; font-weight: 700; color: var(--white); font-size: 18px; border-left: 1px solid rgba(255,255,255,0.18); }
+  .promise div:first-child { border-left: 0; }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .section-head { max-width: 660px; margin-bottom: 40px; }
+  .section-head h2 { font-size: 36px; line-height: 1.12; }
+  .section-head p { margin-top: 14px; }
+
+  /* Services: price list rows */
+  .menu { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--white); }
+  .row {
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    padding: 22px 26px;
+    border-top: 1px solid var(--line);
+  }
+  .row:first-child { border-top: 0; }
+  .row:nth-child(even) { background: var(--mist); }
+  .dot { width: 52px; height: 52px; border-radius: 14px; background: var(--aqua); display: flex; align-items: center; justify-content: center; }
+  .row h3 { font-size: 20px; }
+  .row p { font-size: 15px; margin-top: 2px; }
+  .price { text-align: right; font-weight: 700; color: var(--teal-deep); font-size: 18px; white-space: nowrap; }
+  .price span { display: block; font-weight: 400; font-size: 13px; color: var(--body); }
+  .menu-note { margin-top: 18px; font-size: 15px; }
+  .menu-note a { color: var(--teal-deep); font-weight: 700; }
+
+  /* Why */
+  .why { background: var(--mist); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .why-item { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 28px 26px; border-top: 5px solid var(--teal); }
+  .why-item h3 { font-size: 20px; }
+  .why-item p { font-size: 16px; margin-top: 8px; }
+  .mission { margin-top: 36px; padding: 28px 30px; background: var(--aqua); border-radius: 16px; }
+  .mission p { color: var(--ink); font-size: 20px; line-height: 1.45; max-width: 34em; }
+  .mission cite { display: block; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--body); }
+
+  /* Area and payment */
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 32px 30px; }
+  .panel h2 { font-size: 26px; line-height: 1.15; }
+  .panel p { margin-top: 12px; }
+  .chips { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { font-size: 14px; background: var(--aqua); border-radius: 100px; padding: 6px 14px; color: var(--ink); font-weight: 600; }
+
+  /* Contact */
+  .contact { background: var(--teal); color: #e3f5f5; }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 52px; align-items: center; }
+  .contact h2 { color: var(--white); font-size: 40px; line-height: 1.1; }
+  .contact p.lead { margin-top: 14px; max-width: 28em; }
+  .contact .btn { margin-top: 28px; }
+  .details { background: var(--white); border-radius: 16px; padding: 6px 28px; color: var(--body); }
+  .detail { padding: 18px 0; border-top: 1px solid var(--line); }
+  .detail:first-child { border-top: 0; }
+  .detail dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+  .detail dd { margin: 4px 0 0; font-size: 18px; color: var(--ink); font-weight: 600; }
+  .detail dd a { text-decoration: none; border-bottom: 2px solid var(--sun); }
+  dl { margin: 0; }
+
+  footer { background: var(--ink); color: #a9c1c6; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  /* Phone and tablet */
+  @media (max-width: 860px) {
+    body { font-size: 16px; }
+    nav.links a.hide-sm { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; padding-bottom: 48px; }
+    .hero h1 { font-size: 38px; }
+    .hero p.lead { font-size: 17px; }
+    .hero-art { max-width: 260px; }
+    section { padding: 54px 0; }
+    .section-head h2 { font-size: 28px; }
+    .contact h2 { font-size: 30px; }
+    .why-grid, .info .wrap, .contact .wrap { grid-template-columns: 1fr; }
+    .contact .wrap { gap: 30px; }
+    .promise .wrap { grid-template-columns: 1fr; }
+    .promise div { border-left: 0; border-top: 1px solid rgba(255,255,255,0.18); padding: 14px 0; font-size: 17px; }
+    .promise div:first-child { border-top: 0; }
+  }
+  @media (max-width: 560px) {
+    .brand-sub { display: none; }
+    .brand-name { font-size: 16px; }
+    .hero h1 { font-size: 32px; }
+    .hero-actions .btn, .contact .btn { width: 100%; text-align: center; }
+    .row { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
+    .dot { display: none; }
+    .price { text-align: left; }
+    .price span { display: inline; margin-left: 6px; }
+    .panel { padding: 26px 22px; }
+    .details { padding: 4px 20px; }
+    .detail dd { font-size: 17px; word-break: break-word; }
+    .mission p { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Design preview for Shannon's Cleaning Service. Not a live website.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Shannon's Cleaning Service, top of page">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <circle cx="19" cy="19" r="19" fill="#0f7c86"/>
+        <path d="M19 8 L21.4 16.6 L30 19 L21.4 21.4 L19 30 L16.6 21.4 L8 19 L16.6 16.6 Z" fill="#f6c445"/>
+      </svg>
+      <span class="brand-name">Shannon's Cleaning Service<span class="brand-sub">Kansas City, Missouri</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-sm" href="#services">Services</a>
+      <a class="hide-sm" href="#about">About</a>
+      <a class="hide-sm" href="#area">Service area</a>
+      <a class="hide-sm phone-link" href="tel:+18162989332">(816) 298-9332</a>
+      <a class="btn small" href="mailto:shannonhicks43@gmail.com?subject=Cleaning%20quote%20request">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Cleaning services in Kansas City</span>
+        <h1>Your satisfaction is our #1 priority.</h1>
+        <p class="lead">Standard cleaning, deep cleaning and move in or move out cleaning across the Kansas City Northland and surrounding metro areas.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:shannonhicks43@gmail.com?subject=Cleaning%20quote%20request">Get a quote</a>
+          <a class="btn ghost" href="tel:+18162989332">Call (816) 298-9332</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 340" role="img" aria-label="Illustration of a clean window with sparkles">
+        <rect x="60" y="30" width="280" height="270" rx="22" fill="#ffffff"/>
+        <rect x="80" y="50" width="112" height="112" rx="10" fill="#bfe6e6"/>
+        <rect x="208" y="50" width="112" height="112" rx="10" fill="#9fd8d9"/>
+        <rect x="80" y="178" width="112" height="102" rx="10" fill="#9fd8d9"/>
+        <rect x="208" y="178" width="112" height="102" rx="10" fill="#bfe6e6"/>
+        <path d="M96 140 L150 66" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+        <path d="M224 262 L270 198" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+        <path d="M330 20 L337 45 L362 52 L337 59 L330 84 L323 59 L298 52 L323 45 Z" fill="#f6c445"/>
+        <path d="M52 236 L57 254 L75 259 L57 264 L52 282 L47 264 L29 259 L47 254 Z" fill="#f6c445"/>
+        <path d="M264 96 L267.500 108.500 L280 112 L267.500 115.500 L264 128 L260.500 115.500 L248 112 L260.500 108.500 Z" fill="#ffffff"/>
+        <circle cx="356" cy="250" r="16" fill="#0f7c86" opacity="0.25"/>
+        <circle cx="372" cy="214" r="9" fill="#0f7c86" opacity="0.25"/>
+        <rect x="40" y="300" width="320" height="14" rx="7" fill="#0a5961"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="wrap">
+      <div>Reliable</div>
+      <div>Honest</div>
+      <div>Dedicated</div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Our services</h2>
+        <p>Clear hourly rates, so you know what to expect before we arrive.</p>
+      </div>
+      <div class="menu">
+        <div class="row">
+          <span class="dot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 2 L15.400 10.600 L24 13 L15.400 15.400 L13 24 L10.600 15.400 L2 13 L10.600 10.600 Z" fill="#0f7c86"/></svg></span>
+          <div><h3>Standard Cleaning</h3><p>2 hour minimum</p></div>
+          <div class="price">From $85<span>an hour</span></div>
+        </div>
+        <div class="row">
+          <span class="dot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="9" cy="16" r="7" fill="#0f7c86"/><circle cx="19" cy="8" r="4.500" fill="#0f7c86" opacity="0.55"/></svg></span>
+          <div><h3>Deep Cleaning</h3><p>3 hour minimum</p></div>
+          <div class="price">From $95<span>an hour</span></div>
+        </div>
+        <div class="row">
+          <span class="dot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 13 L13 4 L23 13 V23 H3 Z" fill="#0f7c86"/><rect x="11" y="15" width="5" height="8" fill="#dff3f2"/></svg></span>
+          <div><h3>Move In / Move Out Cleaning</h3><p>For the day you get the keys or hand them back</p></div>
+          <div class="price">From $100<span>an hour</span></div>
+        </div>
+        <div class="row">
+          <span class="dot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="4" y="5" width="18" height="18" rx="3" fill="#0f7c86"/><rect x="4" y="5" width="18" height="6" rx="3" fill="#0a5961"/><circle cx="9" cy="16" r="1.500" fill="#dff3f2"/><circle cx="13" cy="16" r="1.500" fill="#dff3f2"/><circle cx="17" cy="16" r="1.500" fill="#dff3f2"/></svg></span>
+          <div><h3>Monthly Services</h3><p>Regular cleaning on a monthly schedule</p></div>
+          <div class="price">From $85<span>an hour</span></div>
+        </div>
+        <div class="row">
+          <span class="dot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M5 4 H21 L15 13 V21 H11 V13 Z" fill="#0f7c86"/><rect x="8" y="21" width="10" height="2.500" rx="1" fill="#0f7c86"/></svg></span>
+          <div><h3>Before and After Party Clean Up</h3><p>Also events, parties and weddings</p></div>
+          <div class="price">$50<span>an hour per worker</span></div>
+        </div>
+      </div>
+      <p class="menu-note">Not sure what you need? We also offer a 30 minute consultation. <a href="mailto:shannonhicks43@gmail.com?subject=Consultation%20request">Email us to set one up.</a></p>
+    </div>
+  </section>
+
+  <section class="why" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Reliable, honest and dedicated</h2>
+        <p>With a focus on customer service and customer satisfaction, we are always striving to meet and exceed expectations.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>On schedule</h3>
+          <p>Shannon's Cleaning Service finishes each project on schedule with the highest level of quality.</p>
+        </div>
+        <div class="why-item">
+          <h3>Friendly professionals</h3>
+          <p>Great service begins and ends with experienced and friendly professionals. We strive to make each customer feel special and happy with the clean.</p>
+        </div>
+        <div class="why-item">
+          <h3>No job too big or too small</h3>
+          <p>We can handle just about anything thrown at us.</p>
+        </div>
+      </div>
+      <div class="mission">
+        <p>Our mission is simple: to provide high-quality services for our valued clients. We will go above and beyond to cater to each project's specific needs.</p>
+        <cite>Shannon's Cleaning Service</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="area">
+    <div class="wrap">
+      <div class="panel">
+        <h2>Where we work</h2>
+        <p>We are based in Kansas City, Missouri and serve the Kansas City Northland and surrounding metro areas.</p>
+        <ul class="chips">
+          <li>Kansas City Northland</li>
+          <li>Surrounding metro areas</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>How you can pay</h2>
+        <p>If you have a payment question, just ask before your service.</p>
+        <ul class="chips">
+          <li>Credit card</li>
+          <li>Apple Pay</li>
+          <li>Google Pay</li>
+          <li>Tap to Pay</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Let's get a quote for you.</h2>
+        <p class="lead">Questions, comments or requests? Feel free to reach out. Tell us about your place and the clean you have in mind, or call if you would rather talk it through.</p>
+        <a class="btn" href="mailto:shannonhicks43@gmail.com?subject=Cleaning%20quote%20request">Get a quote</a>
+      </div>
+      <div class="details">
+        <dl>
+          <div class="detail"><dt>Phone</dt><dd><a href="tel:+18162989332">(816) 298-9332</a></dd></div>
+          <div class="detail"><dt>Email</dt><dd><a href="mailto:shannonhicks43@gmail.com">shannonhicks43@gmail.com</a></dd></div>
+          <div class="detail"><dt>Location</dt><dd>Kansas City, Missouri</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Shannon's Cleaning Service · Kansas City, Missouri</span>
+    <span>(816) 298-9332 · shannonhicks43@gmail.com</span>
+  </div>
+</footer>
+
+</body>
+</html>

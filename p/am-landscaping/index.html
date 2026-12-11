@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A &amp; M Landscaping and Lawncare, LLC | Design preview</title>
+<style>
+  :root {
+    --ink: #1d2430;
+    --body: #4a5361;
+    --paper: #fbfaf5;
+    --white: #ffffff;
+    --grass: #2f8f46;
+    --grass-dark: #23733a;
+    --grass-pale: #e6f3e2;
+    --sun: #f4c531;
+    --sun-pale: #fdf3cf;
+    --sky: #dcebf3;
+    --line: #e3e1d6;
+    --navy: #1d2430;
+    --display: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --text: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--text);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); color: var(--ink); font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Preview bar */
+  .preview-bar {
+    background: var(--navy);
+    color: #eef0f3;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 7px 16px;
+  }
+
+  /* Header */
+  header.site { background: var(--white); border-bottom: 3px solid var(--sun); }
+  .site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .badge {
+    flex: none;
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: var(--grass);
+    color: var(--white);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 0;
+  }
+  .brand-name { font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--ink); line-height: 1.2; }
+  .brand-sub { display: block; font-weight: 500; font-size: 13px; color: var(--body); font-style: italic; }
+  nav.links { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; }
+  nav.links a { text-decoration: none; color: var(--ink); }
+  nav.links a:hover { color: var(--grass-dark); }
+
+  .btn {
+    display: inline-block;
+    background: var(--grass);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .btn:hover, .btn:focus { background: var(--grass-dark); }
+  .btn.small { padding: 10px 20px; font-size: 15px; }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .btn.ghost:hover, .btn.ghost:focus { background: var(--ink); color: var(--white); }
+  .btn.sun { background: var(--sun); color: var(--ink); }
+  .btn.sun:hover, .btn.sun:focus { background: #e6b61f; }
+
+  /* Hero */
+  .hero { background: var(--sky); text-align: center; overflow: hidden; }
+  .hero .wrap { padding-top: 76px; }
+  .tag {
+    display: inline-block;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+  .hero h1 { font-size: 64px; line-height: 1.02; margin: 22px auto 0; max-width: 12em; }
+  .hero h1 em { font-style: normal; color: var(--grass-dark); }
+  .hero p.lead { font-size: 20px; margin: 22px auto 0; max-width: 34em; color: #3c4654; }
+  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .scene { display: block; width: 100%; height: auto; margin-top: 44px; }
+
+  /* Town strip */
+  .towns { background: var(--grass); color: var(--white); }
+  .towns .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding-top: 20px; padding-bottom: 20px; }
+  .towns .label { font-weight: 700; margin-right: 6px; }
+  .towns ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .towns li { background: rgba(255,255,255,0.16); border-radius: 999px; padding: 4px 14px; font-size: 15px; font-weight: 600; }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grass-dark); margin-bottom: 12px; }
+  h2 { font-size: 42px; line-height: 1.08; }
+
+  /* Services: numbered rows */
+  .services-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  .services-intro { position: sticky; top: 24px; }
+  .services-intro p { margin-top: 16px; }
+  .services-intro .btn { margin-top: 28px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 56px 1fr; gap: 8px 16px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .row .n { font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--grass-dark); padding-top: 6px; }
+  .row h3 { font-size: 24px; }
+  .row p { margin-top: 6px; }
+
+  /* Story */
+  .story { background: var(--sun-pale); }
+  .story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .story p { margin-top: 16px; }
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 2px; background: var(--ink); }
+  .timeline li { position: relative; padding: 0 0 30px 52px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); }
+  .timeline strong { display: block; font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--ink); }
+  .timeline span { font-size: 16px; }
+
+  /* Why */
+  .why-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .why-item { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 28px 24px; }
+  .why-item svg { width: 40px; height: 40px; display: block; margin-bottom: 18px; }
+  .why-item h3 { font-size: 19px; letter-spacing: -0.01em; }
+  .why-item p { font-size: 16px; margin-top: 8px; }
+
+  /* Contact */
+  .contact { background: var(--navy); color: #c9cfd8; padding: 0; }
+  .contact .wrap { padding-top: 88px; padding-bottom: 88px; text-align: center; }
+  .contact .kicker { color: var(--sun); }
+  .contact h2 { color: var(--white); font-size: 46px; max-width: 14em; margin: 0 auto; }
+  .contact p.lead { margin: 16px auto 0; max-width: 32em; }
+  .big-phone {
+    display: inline-block;
+    margin-top: 34px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 4px solid var(--sun);
+    padding-bottom: 8px;
+  }
+  .contact-actions { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; }
+  .contact-actions .mail { color: var(--white); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
+
+  footer { background: #141a23; color: #8f98a6; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { text-decoration: none; }
+
+  /* Tablet and phone */
+  @media (max-width: 900px) {
+    body { font-size: 16px; }
+    nav.links a.hide-sm { display: none; }
+    .hero .wrap { padding-top: 52px; }
+    .hero h1 { font-size: 42px; }
+    .hero p.lead { font-size: 18px; }
+    section { padding: 60px 0; }
+    h2 { font-size: 31px; }
+    .services-layout, .story .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .services-intro { position: static; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .contact .wrap { padding-top: 60px; padding-bottom: 60px; }
+    .contact h2 { font-size: 32px; }
+    .big-phone { font-size: 42px; }
+  }
+  @media (max-width: 520px) {
+    .brand-sub { display: none; }
+    .brand-name { font-size: 14px; }
+    .badge { width: 38px; height: 38px; font-size: 13px; border-radius: 10px; }
+    .btn.small { padding: 9px 14px; font-size: 14px; }
+    .hero h1 { font-size: 34px; }
+    .hero-actions .btn { width: 100%; text-align: center; }
+    .scene { margin-top: 32px; }
+    .towns .label { width: 100%; text-align: center; margin: 0; }
+    .row { grid-template-columns: 40px 1fr; }
+    .row h3 { font-size: 21px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .big-phone { font-size: 34px; }
+    .contact-actions .btn { width: 100%; text-align: center; }
+    .contact-actions .mail { word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Design preview for A &amp; M Landscaping and Lawncare, LLC. Not a live website.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="A &amp; M Landscaping and Lawncare, LLC, top of page">
+      <span class="badge" aria-hidden="true">A&amp;M</span>
+      <span class="brand-name">A &amp; M Landscaping and Lawncare, LLC<span class="brand-sub">Renovating Your Landscape</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-sm" href="#services">Services</a>
+      <a class="hide-sm" href="#story">Our story</a>
+      <a class="hide-sm" href="#why">Why A &amp; M</a>
+      <a class="btn small" href="tel:+16143131349">614-313-1349</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">Family business in Upper Arlington, Ohio</span>
+      <h1>Renovating your <em>landscape</em>.</h1>
+      <p class="lead">A local, quality minded family business offering a full range of landscape and lawn care services to homes and businesses in northwest Columbus.</p>
+      <div class="hero-actions">
+        <a class="btn" href="mailto:amlawn99@gmail.com?subject=Free%20estimate%20request">Ask for a free estimate</a>
+        <a class="btn ghost" href="tel:+16143131349">Call 614-313-1349</a>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a camper van towing a mower trailer across a striped lawn">
+      <circle cx="1010" cy="62" r="38" fill="#f4c531"/>
+      <path d="M0 170 Q 300 110 600 160 T 1200 150 V240 H0 Z" fill="#7dbd6b"/>
+      <rect x="0" y="182" width="1200" height="58" fill="#2f8f46"/>
+      <g fill="#3da257">
+        <rect x="0" y="182" width="100" height="58"/>
+        <rect x="200" y="182" width="100" height="58"/>
+        <rect x="400" y="182" width="100" height="58"/>
+        <rect x="600" y="182" width="100" height="58"/>
+        <rect x="800" y="182" width="100" height="58"/>
+        <rect x="1000" y="182" width="100" height="58"/>
+      </g>
+      <!-- trees -->
+      <g>
+        <rect x="150" y="128" width="10" height="56" fill="#6b4a2f"/>
+        <circle cx="155" cy="112" r="36" fill="#23733a"/>
+        <rect x="236" y="144" width="8" height="40" fill="#6b4a2f"/>
+        <circle cx="240" cy="132" r="24" fill="#2f8f46"/>
+        <ellipse cx="930" cy="176" rx="38" ry="20" fill="#23733a"/>
+        <ellipse cx="990" cy="178" rx="28" ry="15" fill="#2f8f46"/>
+      </g>
+      <!-- camper van -->
+      <g>
+        <rect x="520" y="108" width="170" height="70" rx="12" fill="#ffffff"/>
+        <rect x="520" y="146" width="170" height="32" rx="6" fill="#f4c531"/>
+        <rect x="536" y="96" width="120" height="14" rx="6" fill="#ffffff"/>
+        <rect x="536" y="118" width="34" height="24" rx="4" fill="#dcebf3"/>
+        <rect x="578" y="118" width="34" height="24" rx="4" fill="#dcebf3"/>
+        <rect x="620" y="118" width="54" height="24" rx="4" fill="#dcebf3"/>
+        <circle cx="558" cy="180" r="15" fill="#1d2430"/>
+        <circle cx="558" cy="180" r="6" fill="#ffffff"/>
+        <circle cx="654" cy="180" r="15" fill="#1d2430"/>
+        <circle cx="654" cy="180" r="6" fill="#ffffff"/>
+      </g>
+      <!-- trailer with mower -->
+      <g>
+        <rect x="496" y="166" width="26" height="4" fill="#1d2430"/>
+        <rect x="392" y="158" width="106" height="14" rx="3" fill="#1d2430"/>
+        <rect x="414" y="132" width="50" height="26" rx="5" fill="#d8452b"/>
+        <rect x="452" y="118" width="6" height="18" fill="#1d2430"/>
+        <rect x="444" y="114" width="26" height="6" rx="3" fill="#1d2430"/>
+        <circle cx="446" cy="180" r="11" fill="#1d2430"/>
+        <circle cx="446" cy="180" r="4" fill="#ffffff"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="towns">
+    <div class="wrap">
+      <span class="label">Where we work</span>
+      <ul>
+        <li>Upper Arlington</li>
+        <li>Grandview</li>
+        <li>Hilliard</li>
+        <li>Northwest Columbus</li>
+        <li>Dublin</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap services-layout">
+      <div class="services-intro">
+        <p class="kicker">Services</p>
+        <h2>A full range of landscape and lawn care services.</h2>
+        <p>Lawn and landscape maintenance and installation for both residential and commercial properties.</p>
+        <a class="btn" href="mailto:amlawn99@gmail.com?subject=Free%20estimate%20request">Ask for a free estimate</a>
+      </div>
+      <ol class="rows">
+        <li class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Mowing and trimming</h3>
+            <p>On a weekly basis our team arrives at your home or business to cut and trim your lawn.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Landscaping</h3>
+            <p>Complete bed design and installation, edging and mulching, spring and leaf clean up, cleaning gutters, seeding and sodding, and planting. We design perennial gardens and add Ohio friendly trees and plants.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Fertilization</h3>
+            <p>After a careful evaluation of the health of your lawn, we provide a customized fertilization and weed control program. The program consists of 5 treatments plus grub control.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Hardscapes</h3>
+            <p>We design and build sidewalks, patios, driveways, fire pits, retaining walls, seating walls, and natural stone walks and walls.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="n">05</span>
+          <div>
+            <h3>Snow removal</h3>
+            <p>Plowing and clearing of sidewalks and driveways after every snow storm.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="n">06</span>
+          <div>
+            <h3>Monthly maintenance</h3>
+            <p>Weeding beds and trimming plants and trees every month.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Company history</p>
+        <h2>It started with a 1984 VW Vanagon Camper.</h2>
+        <p>Michael and Adele Thomasson started the original A &amp; M Landscaping as two undergraduate students at Ohio University in Athens, Ohio. They sold their camper in exchange for the first mower and trailer.</p>
+        <p>Today they run the business while raising their two children in Upper Arlington, and they still love VWs.</p>
+      </div>
+      <ol class="timeline">
+        <li><strong>Athens, Ohio</strong><span>The camper is sold for the first mower and trailer.</span></li>
+        <li><strong>2006, Columbus</strong><span>A &amp; M Landscaping is resurrected after the move to Columbus, to provide excellent customer service and renovate the landscape of our neighbors.</span></li>
+        <li><strong>Today</strong><span>Professional lawn and landscape maintenance and installation across Upper Arlington, Grandview, Northwest Columbus, Hilliard and the Dublin area.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="why-head">
+        <p class="kicker">Why A &amp; M</p>
+        <h2>Neighbors looking after neighbors' lawns.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e6f3e2"/><path d="M8 21 L20 10 L32 21 V31 H8 Z" fill="#2f8f46"/><rect x="17" y="23" width="6" height="8" fill="#e6f3e2"/></svg>
+          <h3>Local family business</h3>
+          <p>Owned and run by a family that lives in Upper Arlington.</p>
+        </div>
+        <div class="why-item">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fdf3cf"/><path d="M20 8 L23.5 16 L32 17 L25.5 23 L27.5 32 L20 27.5 L12.5 32 L14.5 23 L8 17 L16.5 16 Z" fill="#f4c531"/></svg>
+          <h3>A+ ratings</h3>
+          <p>A+ ratings in both Angie's List and BBB.</p>
+        </div>
+        <div class="why-item">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#dcebf3"/><rect x="9" y="11" width="22" height="20" rx="3" fill="#1d2430"/><rect x="9" y="11" width="22" height="6" rx="3" fill="#2f8f46"/><rect x="13" y="21" width="4" height="4" fill="#ffffff"/><rect x="19" y="21" width="4" height="4" fill="#ffffff"/></svg>
+          <h3>Since 2006</h3>
+          <p>Looking after Columbus lawns and landscapes since 2006.</p>
+        </div>
+        <div class="why-item">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e6f3e2"/><path d="M9 12 H31 V26 H20 L14 31 V26 H9 Z" fill="#2f8f46"/></svg>
+          <h3>Free estimates</h3>
+          <p>Reach out with any questions. A representative will be in contact in 2 business days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact us</p>
+      <h2>For free estimates and any questions, please reach out.</h2>
+      <p class="lead">Call us, or send an email with your address and what you need done.</p>
+      <a class="big-phone" href="tel:+16143131349">614-313-1349</a>
+      <div class="contact-actions">
+        <a class="btn sun" href="mailto:amlawn99@gmail.com?subject=Free%20estimate%20request">Email for a free estimate</a>
+        <a class="mail" href="mailto:amlawn99@gmail.com">amlawn99@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>A &amp; M Landscaping and Lawncare, LLC &middot; Upper Arlington, Ohio</span>
+    <span><a href="tel:+16143131349">614-313-1349</a> &middot; <a href="mailto:amlawn99@gmail.com">amlawn99@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
