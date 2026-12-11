@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gray's Tree Experts | Design preview</title>
+<style>
+  :root {
+    --ink: #1b241d;
+    --body: #4b5549;
+    --pine: #1f3d2b;
+    --pine-deep: #142a1d;
+    --moss: #5f7f3e;
+    --leaf: #e8eedc;
+    --bark: #6b4a2f;
+    --cream: #f7f4ec;
+    --line: #ddd8c9;
+    --white: #ffffff;
+    --orange: #e06a1b;
+    --orange-dark: #bf5510;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--body); background: var(--cream); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3 { color: var(--ink); margin: 0; }
+  h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; }
+  h3 { font-weight: 700; }
+  p { margin: 0; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  .preview-bar { background: #111; color: #f2f2f2; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: 0.02em; }
+
+  /* Header */
+  header.site { background: var(--pine-deep); color: #dfe8d8; position: sticky; top: 0; z-index: 10; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .mark { width: 40px; height: 40px; flex: none; }
+  .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--white); line-height: 1.1; }
+  .brand-sub { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b9cfa0; margin-top: 3px; }
+  .top-actions { display: flex; align-items: center; gap: 16px; }
+  .top-phone { color: var(--white); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .menu { background: var(--pine); border-top: 1px solid rgba(255,255,255,0.08); }
+  .menu .wrap { display: flex; gap: 4px 24px; flex-wrap: nowrap; overflow-x: auto; padding-top: 9px; padding-bottom: 9px; font-size: 15px; scrollbar-width: none; }
+  .menu .wrap::-webkit-scrollbar { display: none; }
+  .menu a { color: #e6eedf; text-decoration: none; font-weight: 600; white-space: nowrap; padding: 3px 0; }
+  .menu a:hover, .menu a:focus { color: #ffb27d; }
+
+  /* Buttons */
+  .btn { display: inline-block; background: var(--orange); color: var(--white); text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 6px; white-space: nowrap; text-align: center; }
+  .btn:hover, .btn:focus { background: var(--orange-dark); }
+  .btn.small { padding: 9px 16px; font-size: 15px; }
+  .btn.line { background: transparent; border: 2px solid currentColor; padding: 12px 24px; }
+  .btn.line:hover, .btn.line:focus { background: rgba(255,255,255,0.12); }
+
+  /* Hero */
+  .hero { position: relative; color: var(--white); background: var(--pine-deep); }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,30,20,0.92) 0%, rgba(14,30,20,0.75) 48%, rgba(14,30,20,0.25) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 96px; }
+  .hero-copy { max-width: 600px; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #c6dca9; margin-bottom: 16px; }
+  .hero h1 { color: var(--white); font-size: 52px; line-height: 1.08; }
+  .hero .lead { font-size: 19px; margin-top: 20px; color: #e3ebdc; max-width: 32em; }
+  .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Fact strip */
+  .facts { background: var(--white); border-bottom: 1px solid var(--line); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .fact { padding: 22px 18px; border-left: 1px solid var(--line); }
+  .fact:first-child { border-left: 0; padding-left: 0; }
+  .fact strong { display: block; color: var(--pine); font-size: 18px; line-height: 1.25; }
+  .fact span { font-size: 14px; }
+
+  section { padding: 80px 0; }
+  .head { max-width: 680px; margin-bottom: 40px; }
+  .head h2 { font-size: 38px; line-height: 1.15; }
+  .head p { margin-top: 14px; }
+  .kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--moss); margin-bottom: 10px; }
+
+  /* Services */
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .svc { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 24px 22px; }
+  .svc svg { width: 38px; height: 38px; display: block; margin-bottom: 12px; }
+  .svc h3 { font-size: 19px; }
+  .svc p { font-size: 15px; margin-top: 6px; }
+  .svc a.more { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 700; color: var(--orange-dark); }
+
+  /* Feature rows */
+  .feature { background: var(--white); }
+  .feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .feature.alt { background: var(--leaf); }
+  .feature.alt .photo { order: 2; }
+  .photo { margin: 0; border-radius: 12px; overflow: hidden; background: var(--line); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .feature .photo { aspect-ratio: 4 / 3; }
+  .feature h2 { font-size: 34px; line-height: 1.15; }
+  .feature p { margin-top: 14px; }
+  .ticks { list-style: none; padding: 0; margin: 18px 0 0; columns: 2; column-gap: 20px; font-size: 15px; }
+  .ticks li { position: relative; padding: 4px 0 4px 22px; break-inside: avoid; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 10px; height: 5px; border-left: 2px solid var(--moss); border-bottom: 2px solid var(--moss); transform: rotate(-45deg); }
+  .text-link { display: inline-block; margin-top: 18px; color: var(--orange-dark); font-weight: 700; }
+
+  /* Work grid */
+  .work-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .work-grid .photo { aspect-ratio: 3 / 4; }
+  .work-grid figcaption { font-size: 14px; padding: 8px 2px 0; }
+  .work-grid figure { margin: 0; }
+
+  /* Equipment */
+  .equip { background: var(--pine); color: #d4e0cc; }
+  .equip .head h2 { color: var(--white); }
+  .equip .kicker { color: #b9cfa0; }
+  .equip-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .eq { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 20px 18px; }
+  .eq h3 { color: var(--white); font-size: 17px; }
+  .eq p { font-size: 14px; margin-top: 6px; }
+  .equip .text-link { color: #ffb27d; }
+
+  /* Quote + EAB */
+  .duo .wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; }
+  .quote { margin: 0; background: var(--white); border-left: 6px solid var(--moss); border-radius: 10px; padding: 34px 32px; }
+  .quote blockquote { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.4; color: var(--ink); }
+  .quote figcaption { margin-top: 16px; font-weight: 700; color: var(--moss); font-size: 15px; }
+  .eab { background: var(--bark); color: #f1e6da; border-radius: 10px; padding: 30px 28px; }
+  .eab h3 { color: var(--white); font-size: 22px; font-family: var(--serif); }
+  .eab p { margin-top: 10px; }
+  .eab a { display: inline-block; margin-top: 16px; color: var(--white); font-weight: 700; }
+
+  /* Area */
+  .area { background: var(--white); }
+  .area .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+  .area h2 { font-size: 34px; line-height: 1.15; }
+  .area p { margin-top: 14px; }
+  .towns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+  .towns li { background: var(--leaf); color: var(--pine); border-radius: 100px; padding: 5px 13px; font-size: 14px; font-weight: 600; }
+  .locs { margin-top: 0; background: var(--cream); border-radius: 10px; padding: 22px 24px; }
+  .locs strong { color: var(--ink); }
+
+  /* Contact */
+  .contact { background: var(--pine-deep); color: #cfdcc6; }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .contact h2 { color: var(--white); font-size: 40px; line-height: 1.12; }
+  .contact .lead { margin-top: 14px; max-width: 28em; }
+  .contact-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact .btn.line { color: var(--white); }
+  .phones { background: var(--white); border-radius: 12px; padding: 6px 24px; color: var(--body); }
+  .ph { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .ph:first-child { border-top: 0; }
+  .ph span { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--moss); }
+  .ph a { font-size: 19px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .ph a:hover, .ph a:focus { color: var(--orange-dark); }
+
+  footer { background: #0d1c13; color: #9fb09a; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { color: #d4e0cc; }
+
+  /* Sticky call bar on phones */
+  .callbar { display: none; }
+
+  @media (max-width: 960px) {
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .equip-grid { grid-template-columns: 1fr 1fr; }
+    .work-grid { grid-template-columns: 1fr 1fr; }
+    .duo .wrap, .area .wrap { grid-template-columns: 1fr; gap: 22px; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; padding-bottom: 64px; }
+    .hero .wrap { padding-top: 56px; padding-bottom: 56px; }
+    .hero::after { background: linear-gradient(180deg, rgba(14,30,20,0.6) 0%, rgba(14,30,20,0.88) 100%); }
+    .hero h1 { font-size: 36px; }
+    .hero .lead { font-size: 17px; }
+    section { padding: 56px 0; }
+    .head h2, .feature h2, .area h2 { font-size: 28px; }
+    .contact h2 { font-size: 30px; }
+    .facts .wrap { grid-template-columns: 1fr 1fr; }
+    .fact { padding: 16px 12px; border-left: 0; border-top: 1px solid var(--line); }
+    .fact:first-child { padding-left: 12px; }
+    .fact:nth-child(-n+2) { border-top: 0; }
+    .feature .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .feature.alt .photo { order: 0; }
+    .quote blockquote { font-size: 20px; }
+    .quote { padding: 26px 22px; }
+    .callbar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; box-shadow: 0 -2px 10px rgba(0,0,0,0.18); }
+    .callbar a { text-align: center; padding: 16px 8px; font-weight: 700; text-decoration: none; color: var(--white); background: var(--pine); }
+    .callbar a.call { background: var(--orange); }
+  }
+  @media (max-width: 520px) {
+    .brand-sub { display: none; }
+    .brand-name { font-size: 18px; }
+    .mark { width: 34px; height: 34px; }
+    .top-phone { display: none; }
+    .menu .wrap { font-size: 14px; gap: 4px 18px; }
+    .hero h1 { font-size: 31px; }
+    .svc-grid, .equip-grid { grid-template-columns: 1fr; }
+    .work-grid { gap: 10px; }
+    .ticks { columns: 1; }
+    .hero-actions .btn, .contact-actions .btn { width: 100%; }
+    .phones { padding: 4px 18px; }
+    .ph a { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Design preview for Gray's Tree Experts. Not a live website.</div>
+
+<header class="site">
+  <div class="wrap top">
+    <a class="brand" href="#top" aria-label="Gray's Tree Experts, top of page">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#2c5a3c"/>
+        <path d="M20 6 L30 20 H25 L32 29 H8 L15 20 H10 Z" fill="#c6dca9"/>
+        <rect x="18" y="29" width="4" height="6" fill="#8a6440"/>
+      </svg>
+      <span class="brand-name">Gray's Tree Experts<span class="brand-sub">Miamisburg and the Miami Valley, OH</span></span>
+    </a>
+    <div class="top-actions">
+      <a class="top-phone" href="tel:+19378666528">(937) 866-6528</a>
+      <a class="btn small" href="https://www.graystreeexperts.com/quote-contact/">Free Quote</a>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Site pages">
+    <div class="wrap">
+      <a href="https://www.graystreeexperts.com/services/">Services</a>
+      <a href="https://www.graystreeexperts.com/tree-removal/">Tree Removal</a>
+      <a href="https://www.graystreeexperts.com/land-clearing-and-forestry-mulching/">Land Clearing and Forestry Mulching</a>
+      <a href="https://www.graystreeexperts.com/equipment/">Equipment</a>
+      <a href="https://www.graystreeexperts.com/testimonials/">Testimonials</a>
+      <a href="https://www.graystreeexperts.com/gallery/">Gallery</a>
+      <a href="https://www.graystreeexperts.com/quote-contact/">Quote / Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <img class="hero-img" src="img/park-removal.jpg" alt="A Gray's Tree Experts crew and crane truck removing a large tree in a town park" width="1400" height="1400">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Complete tree care specialist</span>
+        <h1>Tree service in Dayton and the Miami Valley since 1966.</h1>
+        <p class="lead">Tree trimming, tree removal, stump grinding, land clearing and 24-hour emergency service. A fourth-generation, family-owned company with a certified arborist on staff.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://www.graystreeexperts.com/quote-contact/">Get a Free Quote</a>
+          <a class="btn line" href="tel:+19378666528">Call (937) 866-6528</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><strong>Over 60 years</strong><span>Serving the area since 1966</span></div>
+      <div class="fact"><strong>ISA Certified Arborist</strong><span>Professional tree care and expert evaluation</span></div>
+      <div class="fact"><strong>Fully insured</strong><span>Including workmen's comp</span></div>
+      <div class="fact"><strong>24-hour emergency</strong><span>Free consultation and quote</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">What we do</span>
+        <h2>Tree care for homes, businesses and municipalities</h2>
+        <p>Whether you are a homeowner, a commercial business, a contractor or a government agency, we can care for trees and property of any size, in any location.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 4 L30 19 H24 L31 28 H7 L14 19 H8 Z" fill="#e8eedc" stroke="#1f3d2b" stroke-width="2.5" stroke-linejoin="round"/><rect x="17" y="28" width="4" height="7" fill="#6b4a2f"/></svg>
+          <h3>Tree trimming and pruning</h3>
+          <p>Tree service, tree trimming and pruning for residential, commercial and municipal customers.</p>
+          <a class="more" href="https://www.graystreeexperts.com/services/">Services</a>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 38 38" aria-hidden="true"><path d="M6 32 H32" stroke="#1f3d2b" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="10" width="6" height="22" fill="#6b4a2f"/><path d="M10 14 L28 8" stroke="#e06a1b" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Tree removal</h3>
+          <p>Large, hazardous, storm-damaged, dead or diseased trees, including tight-access and crane-assisted removals.</p>
+          <a class="more" href="https://www.graystreeexperts.com/tree-removal/">Tree Removal</a>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 38 38" aria-hidden="true"><ellipse cx="19" cy="24" rx="12" ry="6" fill="#c8a57e" stroke="#1f3d2b" stroke-width="2.5"/><ellipse cx="19" cy="22" rx="7" ry="3" fill="none" stroke="#6b4a2f" stroke-width="1.5"/><path d="M8 30 H30" stroke="#5f7f3e" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <h3>Stump grinding and removal</h3>
+          <p>Stump grinding and stump removal after your tree comes down.</p>
+          <a class="more" href="https://www.graystreeexperts.com/services/">Services</a>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 38 38" aria-hidden="true"><rect x="4" y="22" width="30" height="10" rx="2" fill="#e8eedc" stroke="#1f3d2b" stroke-width="2.5"/><path d="M8 22 L11 14 L14 22 M18 22 L21 12 L24 22" fill="#5f7f3e" stroke="#1f3d2b" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Land clearing and forestry mulching</h3>
+          <p>Lot clearing, right-of-way clearing and brush removal, from small residential lots to large acreage.</p>
+          <a class="more" href="https://www.graystreeexperts.com/land-clearing-and-forestry-mulching/">Land Clearing</a>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="14" fill="#fde3d0" stroke="#1f3d2b" stroke-width="2.5"/><path d="M19 11 V19 L25 23" stroke="#e06a1b" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+          <h3>24-hour emergency service</h3>
+          <p>Storm damage or a tree down? Call us any time of day.</p>
+          <a class="more" href="tel:+19378666528">Call (937) 866-6528</a>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 5 C27 11 29 21 19 33 C9 21 11 11 19 5 Z" fill="#e8eedc" stroke="#1f3d2b" stroke-width="2.5"/><path d="M19 10 V30" stroke="#5f7f3e" stroke-width="2"/></svg>
+          <h3>Tree planting and landscaping</h3>
+          <p>Tree planting and landscaping, plus Emerald Ash Borer treatment and prevention.</p>
+          <a class="more" href="https://www.graystreeexperts.com/services/">Services</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="removal">
+    <div class="wrap">
+      <figure class="photo"><img src="img/crane-garage.jpg" alt="A crane lifting a section of pine tree over a garage roof" width="750" height="1000" loading="lazy"></figure>
+      <div>
+        <span class="kicker">Tree removal</span>
+        <h2>Large trees taken down safely, close to your home</h2>
+        <p>For large or complex removals we use crane-assisted tree removal and grapple trucks to take trees apart with precision. That lets us remove large trees near structures while protecting your home, driveway and landscaping.</p>
+        <ul class="ticks">
+          <li>Large tree removal</li>
+          <li>Hazardous tree removal</li>
+          <li>Storm-damaged trees</li>
+          <li>Dead or diseased trees</li>
+          <li>Tight-access removal</li>
+          <li>Residential and commercial</li>
+        </ul>
+        <a class="text-link" href="https://www.graystreeexperts.com/tree-removal/">More about tree removal</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature alt" id="land">
+    <div class="wrap">
+      <figure class="photo"><img src="img/land-clearing.jpg" alt="Before and after view of an overgrown right-of-way cleared by forestry mulching" width="923" height="1000" loading="lazy"></figure>
+      <div>
+        <span class="kicker">Land clearing</span>
+        <h2>Land clearing and forestry mulching in Southwest Ohio</h2>
+        <p>Forestry mulching clears brush, small trees and dense growth while returning organic material to the soil. There is no debris to haul away, and your property is left clean and manageable.</p>
+        <p>We recently completed a 90-acre land clearing project for the State of Ohio along major highway corridors.</p>
+        <ul class="ticks">
+          <li>Commercial land clearing</li>
+          <li>Right-of-way clearing</li>
+          <li>Lot and site preparation</li>
+          <li>Agricultural land clearing</li>
+          <li>Trail creation</li>
+          <li>Storm debris cleanup</li>
+        </ul>
+        <a class="text-link" href="https://www.graystreeexperts.com/land-clearing-and-forestry-mulching/">More about land clearing</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Our crew and our work</span>
+        <h2>Four generations of the family business</h2>
+      </div>
+      <div class="work-grid">
+        <figure><div class="photo"><img src="img/crew.jpg" alt="Three young crew members in hard hats standing with an older family member in front of a brick house" width="1200" height="900" loading="lazy"></div><figcaption>The Gray's Tree Experts crew</figcaption></figure>
+        <figure><div class="photo"><img src="img/street-removal.jpg" alt="A grapple truck and bucket truck removing a tree along a coned-off street" width="750" height="1000" loading="lazy"></div><figcaption>Street-side removal</figcaption></figure>
+        <figure><div class="photo"><img src="img/grapple-truck.jpg" alt="A large grapple truck parked in a residential street with a bucket truck behind it" width="1000" height="750" loading="lazy"></div><figcaption>Our grapple truck</figcaption></figure>
+        <figure><div class="photo"><img src="img/park-removal.jpg" alt="A crew removing a large tree in a town park" width="1400" height="1400" loading="lazy"></div><figcaption>Park tree removal</figcaption></figure>
+      </div>
+      <a class="text-link" href="https://www.graystreeexperts.com/gallery/">View the gallery</a>
+    </div>
+  </section>
+
+  <section class="equip" id="equipment">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Equipment</span>
+        <h2>A fully equipped fleet</h2>
+        <p>Our equipment helps us remove or trim your trees safely and efficiently, no matter where they are on your property.</p>
+      </div>
+      <div class="equip-grid">
+        <div class="eq"><h3>60-foot backyard tracked lift</h3><p>Fits through a 36 inch gate opening to reach trees anywhere on your property.</p></div>
+        <div class="eq"><h3>Large chippers</h3><p>To dispose of all the debris from your property.</p></div>
+        <div class="eq"><h3>Bucket trucks</h3><p>For removing or trimming trees throughout your property.</p></div>
+        <div class="eq"><h3>Grapple trucks</h3><p>Large capacity trucks to remove logs and debris.</p></div>
+        <div class="eq"><h3>Alturnamats</h3><p>Laid down whenever your yard is wet, to protect it.</p></div>
+      </div>
+      <a class="text-link" href="https://www.graystreeexperts.com/equipment/">See our equipment</a>
+    </div>
+  </section>
+
+  <section class="duo" id="reviews">
+    <div class="wrap">
+      <figure class="quote">
+        <blockquote>“We were very happy with the tree trimming job that Gray’s Tree Experts did for us. A very clean job at a reasonable price!”</blockquote>
+        <figcaption>25-Year Miamisburg Resident · <a href="https://www.graystreeexperts.com/testimonials/">More testimonials</a></figcaption>
+      </figure>
+      <div class="eab">
+        <h3>The Emerald Ash Borer can be prevented.</h3>
+        <p>Have ash trees on your property? Call today and ask about treatment and prevention.</p>
+        <a href="tel:+19378666528">Call (937) 866-6528</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Service area</span>
+        <h2>Serving the entire Miami Valley</h2>
+        <p>Our reputation for being reliable and providing quality service at an affordable price is most important to us.</p>
+        <div class="locs" style="margin-top:22px">
+          <strong>Five locations to serve you</strong>
+          <p style="margin-top:6px">Miamisburg, West Carrollton, Springboro, Bellbrook and Germantown.</p>
+        </div>
+      </div>
+      <ul class="towns" aria-label="Towns we serve">
+        <li>Miamisburg</li><li>West Carrollton</li><li>Springboro</li><li>Germantown</li><li>Carlisle</li><li>Middletown</li><li>Franklin</li><li>Farmersville</li><li>Kettering</li><li>Oakwood</li><li>Bellbrook</li><li>Beavercreek</li><li>Centerville</li><li>Miami Township</li><li>Washington Township</li><li>Clear Creek Township</li><li>Lebanon</li><li>Waynesville</li><li>Mason</li><li>West Chester</li><li>Dayton</li><li>Riverside</li><li>Vandalia</li><li>Fairborn</li><li>New Carlisle</li><li>Spring Valley</li><li>Moraine</li><li>New Lebanon</li><li>Gratis</li><li>Monroe</li><li>Hamilton</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Call today for a free consultation and quote.</h2>
+        <p class="lead">Tell us about your trees or your land and we will give you a free estimate. Tap a number to call, or send a request online.</p>
+        <div class="contact-actions">
+          <a class="btn" href="https://www.graystreeexperts.com/quote-contact/">Get a Free Quote</a>
+          <a class="btn line" href="tel:+19378666528">Call the Office</a>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="ph"><span>Office</span><a href="tel:+19378666528">(937) 866-6528</a></div>
+        <div class="ph"><span>Howard</span><a href="tel:+19372450870">(937) 245-0870</a></div>
+        <div class="ph"><span>Michael</span><a href="tel:+19372602447">(937) 260-2447</a></div>
+        <div class="ph"><span>Mail</span><strong style="color:#1b241d;font-size:16px;text-align:right">P.O. Box 623, Miamisburg, OH 45343</strong></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Gray's Tree Experts · P.O. Box 623, Miamisburg, OH 45343</span>
+    <span><a href="tel:+19378666528">(937) 866-6528</a> · <a href="mailto:graytree937@gmail.com">graytree937@gmail.com</a></span>
+  </div>
+</footer>
+
+<nav class="callbar" aria-label="Quick contact">
+  <a class="call" href="tel:+19378666528">Call Now</a>
+  <a href="https://www.graystreeexperts.com/quote-contact/">Free Quote</a>
+</nav>
+
+<img src="https://hits.sh/sultanwebstudio.github.io/p/grays-tree-experts.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+</body>
+</html>

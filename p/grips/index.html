@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G.R.I.P.S., Inc. | Design preview</title>
+<style>
+  :root {
+    --ink: #1b1d20;
+    --body: #4b5056;
+    --steel: #2b2f35;
+    --steel-deep: #17191c;
+    --red: #b5141d;
+    --red-dark: #8f0f16;
+    --plate: #f3f4f5;
+    --line: #dadde1;
+    --white: #ffffff;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --cond: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--body); background: var(--white); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--cond); color: var(--ink); margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.05; }
+  p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  .preview-bar { background: #000; color: #eee; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: 0.02em; }
+
+  /* Header */
+  header.site { background: var(--white); position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 48px; height: 48px; display: block; }
+  .brand-name { font-family: var(--cond); font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: 0.03em; line-height: 1; }
+  .brand-sub { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--body); margin-top: 4px; }
+  .call { display: flex; align-items: center; gap: 10px; text-decoration: none; background: var(--red); color: var(--white); padding: 10px 16px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+  .call:hover, .call:focus { background: var(--red-dark); }
+  .call small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; line-height: 1.1; }
+  .call span { display: block; font-size: 17px; line-height: 1.2; }
+  .call svg { width: 20px; height: 20px; flex: none; }
+  .menu { background: var(--steel); }
+  .menu .wrap { display: flex; flex-wrap: wrap; gap: 0 4px; }
+  .menu a { color: #e4e6e8; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 11px 12px; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .menu a:first-child { padding-left: 0; }
+  .menu a:hover, .menu a:focus { color: var(--white); border-bottom-color: var(--red); }
+
+  /* Buttons */
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 4px; background: var(--red); color: var(--white); text-align: center; letter-spacing: 0.02em; }
+  .btn:hover, .btn:focus { background: var(--red-dark); }
+  .btn.line { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.7); padding: 13px 24px; }
+  .btn.line:hover, .btn.line:focus { background: var(--white); color: var(--steel-deep); }
+  .btn.dark-line { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 13px 24px; }
+  .btn.dark-line:hover, .btn.dark-line:focus { background: var(--ink); color: var(--white); }
+
+  /* Hero */
+  .hero { background: var(--steel-deep); color: #c3c8ce; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 14px); }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .tag { display: inline-block; background: var(--red); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 10px; margin-bottom: 20px; }
+  .hero h1 { color: var(--white); font-size: 58px; }
+  .hero h1 em { font-style: normal; color: #ff5a5f; }
+  .hero .lead { font-size: 19px; margin-top: 22px; max-width: 32em; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .truck { margin: 0; background: var(--white); padding: 10px; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); max-width: 360px; margin-left: auto; transform: rotate(1.5deg); }
+  .truck img { display: block; width: 100%; height: auto; }
+  .truck figcaption { font-size: 13px; color: var(--body); padding: 8px 2px 0; }
+
+  /* Facts strip */
+  .strip { background: var(--red); color: #ffe3e4; }
+  .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .strip div.f { padding: 22px 18px; border-left: 1px solid rgba(255,255,255,0.22); }
+  .strip div.f:first-child { border-left: 0; padding-left: 0; }
+  .strip strong { display: block; font-family: var(--cond); font-size: 24px; font-weight: 800; color: var(--white); text-transform: uppercase; line-height: 1.1; }
+  .strip span { font-size: 14px; }
+
+  section { padding: 80px 0; }
+  .head { max-width: 680px; margin-bottom: 40px; }
+  .head h2 { font-size: 40px; }
+  .head h2::after { content: ""; display: block; width: 56px; height: 4px; background: var(--red); margin-top: 16px; }
+  .head p { margin-top: 16px; }
+
+  /* Three lines of work */
+  .lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); }
+  .line-card { padding: 32px 28px 30px; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+  .line-card:first-child { border-left: 0; }
+  .line-card svg { width: 48px; height: 48px; display: block; margin-bottom: 18px; }
+  .line-card h3 { font-size: 26px; }
+  .line-card p { margin-top: 12px; font-size: 16px; flex: 1; }
+  .line-card a.more { margin-top: 20px; font-weight: 700; color: var(--red); text-decoration: none; }
+  .line-card a.more:hover, .line-card a.more:focus { text-decoration: underline; }
+
+  /* Equipment list */
+  .equip { background: var(--plate); }
+  .equip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .equip-grid li { background: var(--white); border-left: 4px solid var(--steel); padding: 14px 16px; font-weight: 600; color: var(--ink); font-size: 16px; }
+  .note { margin-top: 28px; background: var(--white); border: 1px solid var(--line); padding: 22px 24px; display: flex; gap: 18px; align-items: flex-start; }
+  .note svg { width: 36px; height: 36px; flex: none; }
+  .note strong { color: var(--ink); }
+
+  /* Maintenance */
+  .maint .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .maint h2 { font-size: 40px; }
+  .maint .copy p { margin-top: 16px; }
+  .schedule { border: 2px solid var(--ink); }
+  .schedule .row { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; border-top: 1px solid var(--line); }
+  .schedule .row:first-child { border-top: 0; background: var(--ink); color: var(--white); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+  .schedule .row b { color: var(--ink); }
+  .schedule .row.rec { background: #fdecec; }
+  .schedule .row.rec b { color: var(--red-dark); }
+
+  /* Testimonials */
+  .quotes { background: var(--steel); color: #c3c8ce; }
+  .quotes .head h2 { color: var(--white); }
+  .q-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
+  .q { margin: 0; background: var(--steel-deep); border-top: 4px solid var(--red); padding: 30px 28px; display: flex; flex-direction: column; }
+  .q blockquote { margin: 0; color: var(--white); font-size: 17px; line-height: 1.6; flex: 1; }
+  .q figcaption { margin-top: 22px; font-size: 14px; }
+  .q figcaption strong { display: block; color: var(--white); font-size: 15px; }
+  .quotes .after { margin-top: 26px; }
+  .quotes .after a { color: var(--white); font-weight: 700; }
+
+  /* Projects */
+  .proj-list { columns: 2; column-gap: 40px; list-style: none; padding: 0; margin: 0; }
+  .proj-list li { break-inside: avoid; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 16px; }
+  .proj-list li span { display: block; font-weight: 400; color: var(--body); font-size: 14px; }
+  .proj-more { margin-top: 24px; }
+  .proj-more a { color: var(--red); font-weight: 700; }
+
+  /* Safety */
+  .safety { background: var(--plate); }
+  .safety .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+  .safety h2 { font-size: 40px; }
+  .safety .copy p { margin-top: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .chips li { background: var(--white); border: 1px solid var(--line); padding: 10px 14px; font-weight: 600; color: var(--ink); font-size: 15px; }
+  .chips-label { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-dark); margin: 0 0 12px; }
+  .chips + .chips-label { margin-top: 26px; }
+
+  /* Contact */
+  .contact { background: var(--steel-deep); color: #c3c8ce; }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .contact h2 { color: var(--white); font-size: 46px; }
+  .contact .lead { margin-top: 16px; max-width: 30em; }
+  .contact .owner { margin-top: 16px; font-size: 15px; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .card { background: var(--white); color: var(--body); padding: 26px 26px 10px; border-top: 6px solid var(--red); display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; }
+  .card img { width: 96px; height: 96px; display: block; }
+  .card dl { margin: 0; }
+  .card dt { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-dark); }
+  .card dd { margin: 2px 0 16px; color: var(--ink); font-size: 17px; }
+  .card dd a { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--red); }
+
+  footer { background: #000; color: #9aa0a6; font-size: 14px; padding: 24px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { color: #d6d9dc; }
+
+  /* Tablet */
+  @media (max-width: 960px) {
+    .equip-grid { grid-template-columns: repeat(3, 1fr); }
+    .lines { grid-template-columns: 1fr; }
+    .line-card { border-left: 0; border-top: 1px solid var(--line); }
+    .line-card:first-child { border-top: 0; }
+    .q-grid { grid-template-columns: 1fr; }
+  }
+  /* Phone */
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 44px; padding-bottom: 52px; }
+    .hero h1 { font-size: 40px; }
+    .hero .lead { font-size: 17px; }
+    .truck { margin: 0 auto; max-width: 320px; }
+    .strip .wrap { grid-template-columns: 1fr 1fr; }
+    .strip div.f { padding: 18px 14px; border-left: 0; border-top: 1px solid rgba(255,255,255,0.22); }
+    .strip div.f:first-child { padding-left: 14px; }
+    .strip div.f:nth-child(-n+2) { border-top: 0; }
+    .strip strong { font-size: 21px; }
+    section { padding: 56px 0; }
+    .head h2, .maint h2, .safety h2 { font-size: 32px; }
+    .contact h2 { font-size: 36px; }
+    .maint .wrap, .safety .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .equip-grid { grid-template-columns: 1fr 1fr; }
+    .proj-list { columns: 1; }
+  }
+  @media (max-width: 520px) {
+    .brand img { width: 40px; height: 40px; }
+    .brand-name { font-size: 20px; }
+    .brand-sub { display: none; }
+    .call { padding: 9px 12px; }
+    .call small { display: none; }
+    .call span { font-size: 15px; }
+    .menu .wrap { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+    .menu a { font-size: 13px; padding: 10px 10px; }
+    .hero h1 { font-size: 34px; }
+    .hero-actions .btn, .contact-actions .btn { width: 100%; }
+    .line-card { padding: 26px 20px; }
+    .equip-grid li { font-size: 15px; padding: 12px 12px; }
+    .note { padding: 18px; }
+    .card { grid-template-columns: 1fr; padding: 22px 20px 6px; }
+    .card img { width: 80px; height: 80px; }
+    .card dd { word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Design preview for G.R.I.P.S., Inc. Not a live website.</div>
+
+<header class="site">
+  <div class="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="G.R.I.P.S., Inc., top of page">
+        <img src="img/logo.gif" alt="G.R.I.P.S. logo" width="48" height="48">
+        <span class="brand-name">G.R.I.P.S., Inc.<span class="brand-sub">Commercial HVAC and mechanical, Grandville, MI</span></span>
+      </a>
+      <a class="call" href="tel:+16165328887">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="#fff"/></svg>
+        <span><small>24/7 service</small>(616) 532-8887</span>
+      </a>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Site pages">
+    <div class="wrap">
+      <a href="https://gripsmc.com/services.html">Service</a>
+      <a href="https://gripsmc.com/installation.html">New Construction</a>
+      <a href="https://gripsmc.com/hvaccontrols.html">HVAC Controls</a>
+      <a href="https://gripsmc.com/clients.html">Testimonials</a>
+      <a href="https://gripsmc.com/training.html">Safety &amp; Training</a>
+      <a href="https://gripsmc.com/contact.html">Contacts</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">West Michigan since 1992</span>
+        <h1>Commercial HVAC service and installation. <em>24 hours, 7 days, 365 days a year.</em></h1>
+        <p class="lead">We install new HVAC systems, run maintenance programs built around each customer, and answer HVAC and process mechanical service calls around the clock for the West Michigan business community.</p>
+        <div class="hero-actions">
+          <a class="btn" href="tel:+16165328887">Call (616) 532-8887</a>
+          <a class="btn line" href="https://gripsmc.com/contact.html">Contact us</a>
+        </div>
+      </div>
+      <figure class="truck">
+        <img src="img/truck.jpg" alt="A red G.R.I.P.S. service van with ladders on the roof rack" width="262" height="197">
+        <figcaption>One of our service vans</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="f"><strong>Since 1992</strong><span>Serving West Michigan businesses</span></div>
+      <div class="f"><strong>24/7/365</strong><span>Service department on call</span></div>
+      <div class="f"><strong>80+ years</strong><span>Combined experience</span></div>
+      <div class="f"><strong>Carrier i-Vu</strong><span>Certified expert service office</span></div>
+    </div>
+  </div>
+
+  <section id="what-we-do">
+    <div class="wrap">
+      <div class="head">
+        <h2>What we do</h2>
+        <p>Complete mechanical contracting, from design and installation to program maintenance and service.</p>
+      </div>
+      <div class="lines">
+        <article class="line-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#1b1d20" stroke-width="3"/><path d="M24 11 V24 L32 29" fill="none" stroke="#b5141d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Service</h3>
+          <p>We service everything we install and keep older systems running smoothly, no matter who installed them. Our licensed technicians respond day or night.</p>
+          <a class="more" href="https://gripsmc.com/services.html">Service and maintenance</a>
+        </article>
+        <article class="line-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44 H44" stroke="#1b1d20" stroke-width="3" stroke-linecap="round"/><rect x="9" y="18" width="30" height="26" fill="none" stroke="#1b1d20" stroke-width="3"/><path d="M6 18 L24 6 L42 18" fill="none" stroke="#1b1d20" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="25" width="16" height="9" fill="#b5141d"/><path d="M19 25 V34 M24 25 V34 M29 25 V34" stroke="#fff" stroke-width="1.5"/></svg>
+          <h3>New Construction</h3>
+          <p>New installation, retrofit and replacement. We work with building owners, architects and general contractors, on Design and Build or Bid and Spec, and keep to the general contractor's schedule.</p>
+          <a class="more" href="https://gripsmc.com/installation.html">New construction</a>
+        </article>
+        <article class="line-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="26" rx="2" fill="none" stroke="#1b1d20" stroke-width="3"/><path d="M18 42 H30 M24 34 V42" stroke="#1b1d20" stroke-width="3" stroke-linecap="round"/><path d="M10 27 L17 20 L23 24 L31 15 L38 19" fill="none" stroke="#b5141d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>HVAC Controls</h3>
+          <p>A certified expert service office for the Carrier i-Vu System. Monitor and control your building's HVAC, and even its lighting, from a computer wherever you are.</p>
+          <a class="more" href="https://gripsmc.com/hvaccontrols.html">HVAC controls</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="equip" id="equipment">
+    <div class="wrap">
+      <div class="head">
+        <h2>Systems we work on</h2>
+        <p>Heating, air conditioning, refrigeration and process equipment.</p>
+      </div>
+      <ul class="equip-grid">
+        <li>Heating</li>
+        <li>Air Conditioning</li>
+        <li>Refrigeration</li>
+        <li>Chillers</li>
+        <li>Boilers</li>
+        <li>Roof Top Units</li>
+        <li>Make-Up Air Units</li>
+        <li>Air Handlers</li>
+        <li>Split Systems</li>
+        <li>Unit Heaters</li>
+        <li>Furnaces</li>
+        <li>Combustion Burners</li>
+        <li>Process Ovens</li>
+        <li>Process Dryers</li>
+        <li>Process Piping</li>
+        <li>Paint Finish Systems</li>
+        <li>Incinerators</li>
+        <li>Air Balancing</li>
+        <li>Ventilation</li>
+        <li>Controls</li>
+      </ul>
+      <div class="note">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 L32 8 V17 C32 26 25 32 18 34 C11 32 4 26 4 17 V8 Z" fill="#b5141d"/><path d="M11 18 L16 23 L25 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>Have a boiler?</strong> G.R.I.P.S. is licensed to perform the state required CSD-1 reports each year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="maint" id="maintenance">
+    <div class="wrap">
+      <div class="copy">
+        <h2>Maintenance programs built around you</h2>
+        <p>Looking after your HVAC equipment on a schedule is as important as changing the oil in your car. Our multi point inspection and filter change keeps equipment dependable and efficient.</p>
+        <p>We tailor each maintenance program to fit your needs and budget.</p>
+        <p style="margin-top:24px"><a class="btn dark-line" href="https://gripsmc.com/services.html">See the maintenance program</a></p>
+      </div>
+      <div class="schedule" role="table" aria-label="How often to maintain HVAC equipment">
+        <div class="row" role="row"><span role="columnheader">Visits per year</span><span role="columnheader">Timing</span></div>
+        <div class="row" role="row"><span role="cell"><b>At least 2</b></span><span role="cell">Spring and fall</span></div>
+        <div class="row rec" role="row"><span role="cell"><b>4</b></span><span role="cell">What we recommend</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quotes" id="testimonials">
+    <div class="wrap">
+      <div class="head">
+        <h2>What our clients say</h2>
+      </div>
+      <div class="q-grid">
+        <figure class="q">
+          <blockquote>“Since we have been working with you and your team this year, our branch has found a dependable partnership that has helped us achieve cost effective solutions, excellent service for the benefit of our members by way of quick response and seamless repairs. Your staff has been knowledgeable, efficient and always go the extra mile to provide us with detailed documentation that has been very helpful.”</blockquote>
+          <figcaption><strong>Kathleen K. Harris</strong>Director of Facilities, Visser Family YMCA</figcaption>
+        </figure>
+        <figure class="q">
+          <blockquote>“Since we switched to GRIPS over ten years ago we have had significant reduction in problems with our equipment and have seen our maintenance cost reduced. Great recommendations on repairs and when purchasing new. They are always there when you need them.”</blockquote>
+          <figcaption><strong>Eric Frede</strong>ADAC Automotive Inc., LLC</figcaption>
+        </figure>
+      </div>
+      <p class="after"><a href="https://gripsmc.com/clients.html">Read our testimonials and projects</a></p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="head">
+        <h2>Recent projects</h2>
+        <p>A few of the jobs on our projects list.</p>
+      </div>
+      <ul class="proj-list">
+        <li>555 &amp; 601 Michigan Apartment Project<span>Pioneer Construction</span></li>
+        <li>ABC Pediatrics new building<span>Pinnacle Construction</span></li>
+        <li>Boss Building addition<span>Pinnacle Construction</span></li>
+        <li>Custom Profile building addition<span>AJ Veneklasen</span></li>
+        <li>New chiller<span>Master Finish</span></li>
+        <li>New air makeup<span>ADAC Port City</span></li>
+        <li>Office addition<span>ADAC Keating</span></li>
+        <li>Roof top unit<span>Grand Rapids First Church</span></li>
+        <li>Women's Health Center of Grand Rapids</li>
+        <li>Grandville East Elementary</li>
+        <li>GRPS Covell Elementary</li>
+        <li>GRPS Fountain St. Elementary</li>
+        <li>Grandville Prairie View Administrative Building</li>
+      </ul>
+      <p class="proj-more"><a href="https://gripsmc.com/clients.html">See the full projects list</a></p>
+    </div>
+  </section>
+
+  <section class="safety" id="safety">
+    <div class="wrap">
+      <div class="copy">
+        <h2>Trained, licensed and safe</h2>
+        <p>Our service techs are licensed and certified HVAC technicians, with ongoing technical training.</p>
+        <p>We partner with Model Safety to train and certify our employees to meet and exceed MIOSHA requirements.</p>
+        <p style="margin-top:24px"><a class="btn dark-line" href="https://gripsmc.com/training.html">Safety &amp; Training</a></p>
+      </div>
+      <div>
+        <p class="chips-label">Technical training</p>
+        <ul class="chips">
+          <li>Refrigeration</li>
+          <li>Boiler</li>
+          <li>Controls</li>
+        </ul>
+        <p class="chips-label">Safety training</p>
+        <ul class="chips">
+          <li>First Aid</li>
+          <li>CPR</li>
+          <li>Blood Borne Pathogens</li>
+          <li>Confined Spaces</li>
+          <li>Lock Out / Tag Out</li>
+          <li>Height / Lift Ladder</li>
+          <li>Asbestos and Lead Awareness</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Need service? Call us any time.</h2>
+        <p class="lead">Our goal is to partner with each customer, from design and installation to program maintenance and service, so your mechanical systems give you the most value for the longest time.</p>
+        <p class="owner">Scott Dykstra, G.R.I.P.S., Inc.</p>
+        <div class="contact-actions">
+          <a class="btn" href="tel:+16165328887">Call (616) 532-8887</a>
+          <a class="btn line" href="https://gripsmc.com/contact.html">Contact us</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/logo.gif" alt="G.R.I.P.S. logo" width="96" height="96">
+        <dl>
+          <dt>Phone, 24/7</dt>
+          <dd><a href="tel:+16165328887">(616) 532-8887</a></dd>
+          <dt>Fax</dt>
+          <dd>(616) 532-8469</dd>
+          <dt>Address</dt>
+          <dd>3620 Busch Drive SW<br>Grandville, MI 49418</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>G.R.I.P.S., Inc. · 3620 Busch Drive SW, Grandville, MI 49418</span>
+    <span>(616) 532-8887 · <a href="mailto:sdykstra@gripsmc.com">sdykstra@gripsmc.com</a></span>
+  </div>
+</footer>
+
+<img src="https://hits.sh/sultanwebstudio.github.io/p/grips.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+</body>
+</html>

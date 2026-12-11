@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Everything Outdoors of Tulsa | Design preview</title>
+<style>
+  :root {
+    --forest: #1f3a2b;
+    --forest-deep: #142a1e;
+    --moss: #4f7a3a;
+    --leaf: #7fa65a;
+    --ember: #c8642b;
+    --ember-dark: #a84f1f;
+    --stone: #f4efe6;
+    --sand: #e8dfcf;
+    --line: #ddd3c1;
+    --ink: #1c2420;
+    --body: #4b544e;
+    --white: #ffffff;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--body); background: var(--white); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.15; }
+  h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; }
+  h3 { font-weight: 700; }
+  p { margin: 0; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+  .preview-bar { background: #111; color: #f2f2f2; font-size: 13px; letter-spacing: 0.02em; text-align: center; padding: 7px 16px; }
+
+  /* Header */
+  header.site { position: sticky; top: 0; z-index: 20; background: var(--forest-deep); color: var(--white); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .mark { width: 40px; height: 40px; flex: none; }
+  .brand-name { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.1; color: var(--white); }
+  .brand-sub { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leaf); margin-top: 3px; }
+  .top-actions { display: flex; align-items: center; gap: 18px; }
+  .phone-link { color: var(--white); text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .phone-link:hover { color: var(--leaf); }
+  .menu { background: var(--forest); border-top: 1px solid rgba(255,255,255,0.08); }
+  .menu .wrap { display: flex; gap: 4px 26px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; font-size: 15px; scrollbar-width: none; }
+  .menu .wrap::-webkit-scrollbar { display: none; }
+  .menu a { color: #dfe8d8; text-decoration: none; font-weight: 600; white-space: nowrap; padding: 2px 0; }
+  .menu a:hover, .menu a:focus { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Buttons */
+  .btn { display: inline-block; background: var(--ember); color: var(--white); text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 28px; border-radius: 6px; white-space: nowrap; text-align: center; transition: background 0.15s ease; }
+  .btn:hover, .btn:focus { background: var(--ember-dark); }
+  .btn.small { padding: 10px 18px; font-size: 15px; }
+  .btn.light { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.75); padding: 12px 26px; }
+  .btn.light:hover, .btn.light:focus { background: var(--white); color: var(--forest-deep); }
+
+  /* Hero */
+  .hero { position: relative; color: var(--white); background: var(--forest-deep); }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,42,30,0.92) 0%, rgba(20,42,30,0.72) 45%, rgba(20,42,30,0.25) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 110px; padding-bottom: 110px; }
+  .hero-copy { max-width: 600px; }
+  .eyebrow { display: inline-block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--leaf); margin-bottom: 16px; }
+  .hero h1 { color: var(--white); font-size: 52px; line-height: 1.06; }
+  .hero p.lead { font-size: 19px; margin-top: 20px; color: #e6ede1; max-width: 32em; }
+  .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* Credentials strip */
+  .creds { background: var(--stone); border-bottom: 1px solid var(--line); }
+  .creds .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cred { padding: 24px 18px; border-left: 1px solid var(--line); }
+  .cred:first-child { border-left: 0; padding-left: 0; }
+  .cred strong { display: block; color: var(--forest); font-size: 17px; line-height: 1.3; }
+  .cred span { font-size: 14px; }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  .section-head { max-width: 680px; margin-bottom: 42px; }
+  .section-head h2 { font-size: 38px; }
+  .section-head p { margin-top: 14px; }
+
+  /* Services */
+  .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .svc { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); display: flex; flex-direction: column; }
+  .svc figure { margin: 0; aspect-ratio: 16 / 9; background: var(--sand); }
+  .svc figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .svc-body { padding: 26px 26px 28px; }
+  .svc h3 { font-size: 23px; font-family: var(--serif); }
+  .svc p { margin-top: 8px; font-size: 16px; }
+  .svc ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+  .svc li a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--forest); font-weight: 600; font-size: 15px; }
+  .svc li a::after { content: " \203A"; color: var(--ember); }
+  .svc li a:hover, .svc li a:focus { color: var(--ember-dark); }
+
+  /* Gallery */
+  .gallery { background: var(--forest-deep); color: #cfdac8; }
+  .gallery .section-head h2 { color: var(--white); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .shot { position: relative; margin: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--forest); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot a { text-decoration: none; }
+  .shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 12px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); color: var(--white); font-weight: 700; font-size: 15px; }
+  .gallery-more { margin-top: 30px; }
+  .gallery-more a { color: var(--leaf); font-weight: 700; }
+
+  /* Why */
+  .why .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+  .why h2 { font-size: 38px; }
+  .why .intro p { margin-top: 14px; }
+  .why-list { list-style: none; margin: 0; padding: 0; }
+  .why-list li { padding: 20px 0 20px 44px; border-top: 1px solid var(--line); position: relative; }
+  .why-list li:first-child { border-top: 0; padding-top: 4px; }
+  .why-list li::before { content: ""; position: absolute; left: 0; top: 24px; width: 24px; height: 24px; border-radius: 50%; background: var(--moss); }
+  .why-list li:first-child::before { top: 8px; }
+  .why-list li::after { content: ""; position: absolute; left: 7px; top: 31px; width: 9px; height: 5px; border-left: 2px solid var(--white); border-bottom: 2px solid var(--white); transform: rotate(-45deg); }
+  .why-list li:first-child::after { top: 15px; }
+  .why-list h3 { font-size: 18px; }
+  .why-list p { font-size: 16px; margin-top: 4px; }
+
+  /* Reviews */
+  .reviews { background: var(--stone); }
+  .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .quote { margin: 0; background: var(--white); border-radius: 10px; padding: 28px 26px; border-top: 4px solid var(--ember); display: flex; flex-direction: column; }
+  .quote blockquote { margin: 0; color: var(--ink); font-size: 17px; line-height: 1.55; flex: 1; }
+  .quote figcaption { margin-top: 18px; font-size: 14px; }
+  .quote figcaption strong { display: block; color: var(--forest); font-size: 15px; }
+  .reviews-more { margin-top: 30px; }
+  .reviews-more a { color: var(--ember-dark); font-weight: 700; }
+
+  /* Areas */
+  .areas .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .areas h2 { font-size: 38px; }
+  .areas p { margin-top: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-block; padding: 10px 18px; border-radius: 100px; background: var(--stone); border: 1px solid var(--line); color: var(--forest); font-weight: 600; font-size: 15px; text-decoration: none; }
+  a.chip:hover, a.chip:focus { background: var(--forest); color: var(--white); border-color: var(--forest); }
+
+  /* Contact */
+  .contact { background: var(--forest); color: #d4dfcc; }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .contact h2 { color: var(--white); font-size: 42px; }
+  .contact p.lead { margin-top: 14px; max-width: 30em; }
+  .contact-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .details { background: var(--white); border-radius: 10px; padding: 6px 26px; color: var(--body); }
+  dl { margin: 0; }
+  .detail { padding: 16px 0; border-top: 1px solid var(--line); }
+  .detail:first-child { border-top: 0; }
+  .detail dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--moss); font-weight: 700; }
+  .detail dd { margin: 4px 0 0; font-size: 17px; color: var(--ink); }
+  .detail dd a { font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  footer { background: var(--forest-deep); color: #9fb09a; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { text-decoration: none; }
+
+  @media (max-width: 960px) {
+    .shots { grid-template-columns: 1fr 1fr; }
+    .quote-grid { grid-template-columns: 1fr; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .why .wrap, .areas .wrap { grid-template-columns: 1fr; gap: 30px; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .hero .wrap { padding-top: 64px; padding-bottom: 64px; }
+    .hero::after { background: linear-gradient(180deg, rgba(20,42,30,0.6) 0%, rgba(20,42,30,0.88) 100%); }
+    .hero h1 { font-size: 36px; }
+    .hero p.lead { font-size: 17px; }
+    section { padding: 56px 0; }
+    .section-head h2, .why h2, .areas h2 { font-size: 29px; }
+    .contact h2 { font-size: 31px; }
+    .creds .wrap { grid-template-columns: 1fr 1fr; }
+    .cred { padding: 18px 12px; border-left: 0; border-top: 1px solid var(--line); }
+    .cred:first-child { padding-left: 12px; }
+    .cred:nth-child(-n+2) { border-top: 0; }
+    .contact .wrap { grid-template-columns: 1fr; gap: 30px; }
+  }
+  @media (max-width: 520px) {
+    .brand-sub { display: none; }
+    .brand-name { font-size: 16px; }
+    .mark { width: 34px; height: 34px; }
+    .phone-link { display: none; }
+    .btn.small { padding: 9px 14px; font-size: 14px; }
+    .menu .wrap { font-size: 14px; gap: 4px 20px; }
+    .hero h1 { font-size: 31px; }
+    .hero-actions .btn, .contact-actions .btn { width: 100%; }
+    .shots { grid-template-columns: 1fr; }
+    .svc ul { grid-template-columns: 1fr; }
+    .svc-body { padding: 22px 20px 24px; }
+    .details { padding: 4px 20px; }
+    .detail dd { word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Design preview for Everything Outdoors of Tulsa. Not a live website.</div>
+
+<header class="site">
+  <div class="wrap top">
+    <a class="brand" href="#top" aria-label="Everything Outdoors of Tulsa, top of page">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#4f7a3a"/>
+        <path d="M20 7 C28 13 29 23 20 31 C11 23 12 13 20 7 Z" fill="#7fa65a"/>
+        <path d="M20 11 V33" stroke="#142a1e" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="8" y="30" width="24" height="3.5" rx="1" fill="#c8642b"/>
+      </svg>
+      <span class="brand-name">Everything Outdoors<span class="brand-sub">of Tulsa</span></span>
+    </a>
+    <div class="top-actions">
+      <a class="phone-link" href="tel:+19182369173">(918) 236-9173</a>
+      <a class="btn small" href="https://everythingoutdoorstulsa.com/contact-us/">Get Started</a>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Site pages">
+    <div class="wrap">
+      <a href="https://everythingoutdoorstulsa.com/landscaping-services/">Landscaping Services</a>
+      <a href="https://everythingoutdoorstulsa.com/outdoor-living/">Outdoor Living</a>
+      <a href="https://everythingoutdoorstulsa.com/gallery/">Gallery</a>
+      <a href="https://everythingoutdoorstulsa.com/testimonial/">Reviews</a>
+      <a href="https://everythingoutdoorstulsa.com/design-studio/">Design Studio</a>
+      <a href="https://everythingoutdoorstulsa.com/faq-tulsa-landscaping-outdoor-living/">FAQs</a>
+      <a href="https://everythingoutdoorstulsa.com/blog/">Blog</a>
+      <a href="https://everythingoutdoorstulsa.com/contact-us/">Contact Us</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <img class="hero-img" src="img/pavilion-fireplace.jpg" alt="A covered stone fireplace pavilion with patio seating and potted plants" width="960" height="540">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Landscaping and outdoor living in Tulsa, OK</span>
+        <h1>Tulsa landscaping and outdoor living, designed and built.</h1>
+        <p class="lead">More than 20 years helping homeowners turn ordinary yards into outdoor spaces that fit their homes and the way they live. Landscapes, patios, outdoor kitchens, fireplaces, drainage and lighting.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://everythingoutdoorstulsa.com/contact-us/">Get Started</a>
+          <a class="btn light" href="tel:+19182369173">Call (918) 236-9173</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="creds">
+    <div class="wrap">
+      <div class="cred"><strong>More than 20 years</strong><span>of landscaping experience</span></div>
+      <div class="cred"><strong>Belgard Master Craftsman</strong><span>Designated</span></div>
+      <div class="cred"><strong>Certified Concrete Paver Installer</strong><span>For paver patios and walkways</span></div>
+      <div class="cred"><strong>Tulsa's Best Rated</strong><span>Landscaping company 9 years in a row</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything for your yard, in one company</h2>
+        <p>From small landscape improvements to complete outdoor transformations. Every project is planned around your property's layout, drainage, sunlight and long-term care.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <figure><img src="img/landscape-design.jpg" alt="New landscape beds with blue hydrangeas, shrubs and stepping stones in a backyard" width="1000" height="563" loading="lazy"></figure>
+          <div class="svc-body">
+            <h3>Landscaping</h3>
+            <p>Plants, trees, garden beds, walkways and lighting brought together into one design, then installed by our crew.</p>
+            <ul>
+              <li><a href="https://everythingoutdoorstulsa.com/landscape-design/">Landscape Design</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/landscape-lighting-tulsa/">Landscape Lighting</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/water-features/">Water Features</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/retaining-walls/">Retaining Walls</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/drainage/">Drainage</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/yard-grading-and-clearing/">Grading and Clearing</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/concrete-services-tulsa-ok/">Concrete Services</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/going-green/">Going Green</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="svc">
+          <figure><img src="img/outdoor-kitchen.jpg" alt="A stone outdoor kitchen with a built-in grill under a timber pavilion" width="960" height="639" loading="lazy"></figure>
+          <div class="svc-body">
+            <h3>Outdoor Living</h3>
+            <p>Patios, kitchens, fireplaces, fire pits and pergolas that make your backyard feel like part of your home.</p>
+            <ul>
+              <li><a href="https://everythingoutdoorstulsa.com/patios/">Patios</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/pavers/">Pavers</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/outdoor-kitchens-and-bbqs/">Outdoor Kitchens and BBQs</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/outdoor-fireplace-installation-tulsa-ok/">Fireplaces</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/fire-pit-installation-tulsa-ok/">Fire Pits</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/pergolas-pavilions/">Pergolas and Pavilions</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/natural-stone/">Natural Stone</a></li>
+              <li><a href="https://everythingoutdoorstulsa.com/manufactured-stone/">Manufactured Stone</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Recent outdoor spaces</h2>
+        <p>A few projects from around the Tulsa area.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot"><a href="https://everythingoutdoorstulsa.com/stone-paver-patios/"><img src="img/pergola-patio.jpg" alt="A stone patio under a pergola with an outdoor fireplace and flowering planters" width="750" height="563" loading="lazy"><figcaption>Stone and paver patios</figcaption></a></figure>
+        <figure class="shot"><a href="https://everythingoutdoorstulsa.com/outdoor-living-areas/"><img src="img/pool-pavilion.jpg" alt="A lit pavilion and pool area at dusk" width="1000" height="665" loading="lazy"><figcaption>Outdoor living areas</figcaption></a></figure>
+        <figure class="shot"><a href="https://everythingoutdoorstulsa.com/fire-places-fire-pits/"><img src="img/fire-pit.jpg" alt="A round stone fire pit with a curved seating wall on a stamped concrete patio" width="960" height="712" loading="lazy"><figcaption>Fireplaces and fire pits</figcaption></a></figure>
+      </div>
+      <p class="gallery-more"><a href="https://everythingoutdoorstulsa.com/gallery/">See the full gallery</a></p>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Why homeowners choose Everything Outdoors of Tulsa</h2>
+        <p>Your outdoor space is an investment in your home. Our goal is to help you make informed decisions and create a place you will enjoy for years.</p>
+      </div>
+      <ul class="why-list">
+        <li><h3>More than 20 years of experience</h3><p>Helping homeowners plan and improve outdoor spaces.</p></li>
+        <li><h3>One team for the whole yard</h3><p>Landscaping, design, installation, hardscaping, drainage and outdoor living features.</p></li>
+        <li><h3>Designed around your property</h3><p>Plans built on your layout, your needs and your goals.</p></li>
+        <li><h3>Recognized by customers and the press</h3><p>Angie's List Super Service Award 2 years in a row. Voted Best of Houzz in customer service. Featured in Better Homes and Gardens and Tulsa World magazine.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What our customers say</h2>
+      </div>
+      <div class="quote-grid">
+        <figure class="quote">
+          <blockquote>“Jake and his team exceeded expectations on our back patio project. They were punctual, professional, and had fantastic quality! They did a great job at communicating during the entire project. We will definitely be using them for our next outdoor renovation!”</blockquote>
+          <figcaption><strong>Daniel H</strong>Google review</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“We have been "under construction" since last year. We've had 4 different contractors. I can honestly say Everything Outdoors was a pleasure to work with. They showed up when expected. The work was done timely and to perfection. We have given their name to several friends and plan to use them again for additional renovation.”</blockquote>
+          <figcaption><strong>Kathy L</strong>Google review</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“Jake and crew did a fabulous job on our new landscaping and lighting. We will recommend them to all of our friends and family. Thank you for an awesome job”</blockquote>
+          <figcaption><strong>Sylvia S</strong>Google review</figcaption>
+        </figure>
+      </div>
+      <p class="reviews-more"><a href="https://everythingoutdoorstulsa.com/testimonial/">Read more testimonials and reviews</a></p>
+    </div>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <div>
+        <h2>Serving Tulsa and Northeast Oklahoma</h2>
+        <p>We work with homeowners across the Tulsa metro and up to 50 miles around it.</p>
+      </div>
+      <div class="chips">
+        <a class="chip" href="https://everythingoutdoorstulsa.com/landscape-design-company/tulsa-ok-contractor/">Tulsa</a>
+        <a class="chip" href="https://everythingoutdoorstulsa.com/landscape-design-company/broken-arrow-ok-contractor/">Broken Arrow</a>
+        <a class="chip" href="https://everythingoutdoorstulsa.com/landscape-design-company/owasso-ok-contractor/">Owasso</a>
+        <a class="chip" href="https://everythingoutdoorstulsa.com/landscape-design-company/bixby-ok-contractor-landscaping-outdoor-living/">Bixby</a>
+        <span class="chip">Jenks</span>
+        <span class="chip">Sapulpa</span>
+        <a class="chip" href="https://everythingoutdoorstulsa.com/landscape-design-company/claremore-ok-contractor/">Claremore</a>
+        <span class="chip">Sand Springs</span>
+        <a class="chip" href="https://everythingoutdoorstulsa.com/landscape-design-company/catoosa-ok-contractor/">Catoosa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Ready to improve your yard?</h2>
+        <p class="lead">Tell us about your landscaping or outdoor living project and take the next step toward the yard you want. Or call and talk it through.</p>
+        <div class="contact-actions">
+          <a class="btn" href="https://everythingoutdoorstulsa.com/contact-us/">Get Started</a>
+          <a class="btn light" href="tel:+19182369173">Call (918) 236-9173</a>
+        </div>
+      </div>
+      <div class="details">
+        <dl>
+          <div class="detail"><dt>Phone</dt><dd><a href="tel:+19182369173">(918) 236-9173</a></dd></div>
+          <div class="detail"><dt>Office</dt><dd>5103 S. Sheridan Rd. Suite 751<br>Tulsa, OK 74145</dd></div>
+          <div class="detail"><dt>Questions</dt><dd><a href="https://everythingoutdoorstulsa.com/faq-tulsa-landscaping-outdoor-living/">FAQs</a> or <a href="https://everythingoutdoorstulsa.com/contact-us/">Contact Us</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Everything Outdoors of Tulsa · 5103 S. Sheridan Rd. Suite 751, Tulsa, OK 74145</span>
+    <span><a href="tel:+19182369173">(918) 236-9173</a> · jaketurner002@gmail.com</span>
+  </div>
+</footer>
+
+<img src="https://hits.sh/sultanwebstudio.github.io/p/everything-outdoors.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+</body>
+</html>
