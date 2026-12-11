@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sultan Web Studio | Home page redesign for local businesses</title>
+<meta name="description" content="A new home page for your local service business. $500 flat. You see the finished page before you pay.">
+<style>
+  :root { --ink:#16211c; --muted:#5a6660; --line:#e3e6e1; --bg:#fafaf7; --accent:#1f5c43; --accent-ink:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--line); background:#fff; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:18px; padding-bottom:18px; }
+  .brand { font-family:Georgia,"Times New Roman",serif; font-size:20px; font-weight:700; }
+  header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:15px; }
+  .hero { padding:72px 0 56px; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:44px; line-height:1.15; margin:0 0 18px; font-weight:700; }
+  .hero p { font-size:19px; color:var(--muted); max-width:620px; margin:0 0 28px; }
+  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink); padding:14px 22px; border-radius:6px; text-decoration:none; font-weight:600; }
+  section { padding:48px 0; border-top:1px solid var(--line); }
+  h2 { font-family:Georgia,"Times New Roman",serif; font-size:28px; margin:0 0 24px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:8px; padding:22px; }
+  .num { font-family:Georgia,serif; color:var(--accent); font-size:22px; font-weight:700; }
+  .step h3 { margin:8px 0 6px; font-size:17px; }
+  .step p { margin:0; color:var(--muted); font-size:15px; }
+  ul.plain { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 32px; }
+  ul.plain li { padding-left:22px; position:relative; }
+  ul.plain li:before { content:""; position:absolute; left:0; top:10px; width:9px; height:9px; border-radius:50%; background:var(--accent); }
+  .price { background:#fff; border:1px solid var(--line); border-radius:8px; padding:28px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+  .price .amount { font-family:Georgia,serif; font-size:40px; font-weight:700; }
+  .price p { margin:4px 0 0; color:var(--muted); }
+  dl { margin:0; }
+  dt { font-weight:600; margin-top:18px; }
+  dd { margin:4px 0 0; color:var(--muted); }
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  footer a { color:var(--accent); }
+  @media (max-width:700px) { h1 { font-size:32px; } .hero { padding:48px 0 40px; } .steps, ul.plain { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Sultan Web Studio</div>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>A new home page for your business. $500 flat.</h1>
+    <p>I rebuild the home page of your local service business and set it up inside your existing website. You see the finished page before you pay anything.</p>
+    <a class="btn" href="#contact">Ask for a redesign</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>I build your page</h3>
+        <p>I rebuild your home page using the text, photos and contact details already on your current site. The buttons go to your existing pages.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>You look at it</h3>
+        <p>Within 2 business days of your request I send you a private link to the finished page. Send me one list of changes.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>You pay if you want it</h3>
+        <p>$500, paid once by card through Stripe. I set the page up as the home page of your website within 2 business days of you giving me access. Your other pages stay as they are.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <ul class="plain">
+      <li>A home page that reads well on a phone</li>
+      <li>Your phone number and a quote button at the top</li>
+      <li>Your services and service area laid out clearly</li>
+      <li>Phone and email links that work with one tap</li>
+      <li>A page that loads fast, with no ads or trackers</li>
+      <li>Your other pages, forms and photos left as they are</li>
+<li>One round of changes before it goes live</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Price</h2>
+    <div class="price">
+      <div>
+        <div class="amount">$500</div>
+        <p>One payment. No subscription. The page runs on the website hosting you already have, so there is nothing extra to pay each month.</p>
+      </div>
+      <a class="btn" href="#contact">Ask for a redesign</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Refund policy</h2>
+    <p>If your page is not set up on your website within 2 business days of you giving me access, you get a full refund. Once the page is live there is no refund, because you approved it before paying. Refunds go back to the card you paid with, usually within 5 to 10 business days.</p>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <dl>
+      <dt>Who owns the page?</dt>
+      <dd>You do, once it is paid for.</dd>
+      <dt>Do I need to give you a login?</dt>
+      <dd>Yes, to set the page up. I need access to your website, or to the person who looks after it. I work with WordPress and plain HTML sites.</dd>
+      <dt>Who is behind this?</dt>
+      <dd>Sultan Web Studio is one person, Mustafa Sultan.</dd>
+      <dt>What do you do with my details?</dt>
+      <dd>I use them only to do the work and take payment. I do not sell or share them.</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:benjamin@pathfinderexpansion.co">benjamin@pathfinderexpansion.co</a> with your business name and current website. I reply within one business day.</p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Sultan Web Studio is operated by Mustafa Sultan, sole proprietor.<br>
+    Customer support: <a href="mailto:benjamin@pathfinderexpansion.co">benjamin@pathfinderexpansion.co</a>
+  </div>
+</footer>
+
+</body>
+</html>

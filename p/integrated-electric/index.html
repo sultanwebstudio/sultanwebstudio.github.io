@@ -59,9 +59,20 @@
   .mark svg { width: 20px; height: 24px; }
   .brand-name { font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.15; }
   .brand-sub { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--body); margin-top: 2px; }
-  nav.links { display: flex; align-items: center; gap: 24px; font-size: 15px; }
-  nav.links a { text-decoration: none; color: var(--ink); }
-  nav.links a:hover { color: var(--blue); }
+  nav.links { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+  .menu { background: var(--white); border-bottom: 1px solid var(--line); }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .menu a { display: block; padding: 11px 0; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .menu a:hover, .menu a:focus { color: var(--blue); }
+  .card .more { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--blue); text-decoration: none; }
+  .card .more:hover, .card .more:focus { text-decoration: underline; }
+  .galleries { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .galleries li.label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--body); margin-right: 6px; }
+  .galleries a { display: block; background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 10px 16px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .galleries a:hover, .galleries a:focus { border-color: var(--blue); color: var(--blue); }
+  .why .more-link { display: inline-block; margin-top: 32px; color: var(--volt); font-weight: 700; text-decoration: none; }
+  .why .more-link:hover, .why .more-link:focus { text-decoration: underline; }
+  footer a { color: #dfe5f0; }
 
   .btn {
     display: inline-block;
@@ -177,6 +188,7 @@
   @media (max-width: 860px) {
     body { font-size: 16px; }
     nav.links a.hide-sm { display: none; }
+    .menu ul { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 52px; padding-bottom: 56px; }
     .hero h1 { font-size: 38px; }
     .hero p.lead { font-size: 17px; }
@@ -209,26 +221,39 @@
 <div class="util">
   <div class="wrap">
     <span class="hours">Monday to Friday, 8:00 to 5:30 PM</span>
-    <span><a href="tel:+19134410203">913-441-0203</a> &nbsp;|&nbsp; <a href="mailto:info@integratedesav.com">info@integratedesav.com</a></span>
+    <span><a href="tel:+19134410203">913-441-0203</a> &nbsp;|&nbsp; <a href="http://www.integratedesav.com/?page_id=68">Contact us</a></span>
   </div>
 </div>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Integrated Electric and Security, top of page">
+    <a class="brand" href="http://www.integratedesav.com/" aria-label="Integrated Electric and Security, home">
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 20 24"><path d="M12 0 L1 14 H8 L6 24 L19 9 H11 Z" fill="#f5b700"/></svg>
       </span>
       <span class="brand-name">Integrated Electric &amp; Security<span class="brand-sub">Shawnee, KS</span></span>
     </a>
     <nav class="links" aria-label="Main">
-      <a class="hide-sm" href="#services">Services</a>
-      <a class="hide-sm" href="#why">About us</a>
-      <a class="hide-sm" href="#area">Service area</a>
       <a class="btn small" href="tel:+19134410203">Call 913-441-0203</a>
     </nav>
   </div>
 </header>
+
+<nav class="menu" aria-label="Site pages">
+  <div class="wrap">
+    <ul>
+      <li><a href="http://www.integratedesav.com/?page_id=141">Electrical Services</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=152">Security Services</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=156">Audio/Video Services</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=160">Whole House Automation</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=59">Electrical Photos</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=61">Security Photos</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=64">Audio/Video Photos</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=50">About Us</a></li>
+      <li><a href="http://www.integratedesav.com/?page_id=68">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
 
 <main id="top">
 
@@ -240,7 +265,7 @@
         <p class="lead">Integrated Electric of Shawnee, KS is an electrical contracting firm for residential, commercial and industrial customers. We also install security systems, audio and video, and whole house automation.</p>
         <div class="hero-actions">
           <a class="btn" href="tel:+19134410203">Call 913-441-0203</a>
-          <a class="btn ghost" href="mailto:info@integratedesav.com?subject=Service%20request">Email us</a>
+          <a class="btn ghost" href="http://www.integratedesav.com/?page_id=68">Contact us</a>
         </div>
       </div>
       <div class="panel" role="img" aria-label="Illustration of an electrical panel with wiring running to a light, a camera, a speaker and a thermostat">
@@ -319,6 +344,7 @@
             <li>Generator wiring and installation</li>
             <li>Service, repair and troubleshooting</li>
           </ul>
+          <a class="more" href="http://www.integratedesav.com/?page_id=141">Electrical services &rarr;</a>
         </article>
         <article class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 L20 5 V11 C20 16.5 16.5 20.5 12 22 C7.500 20.5 4 16.5 4 11 V5 Z" fill="#2f6fed"/></svg></div>
@@ -332,6 +358,7 @@
             <li>Security lighting</li>
             <li>Smart phone and web enabled options</li>
           </ul>
+          <a class="more" href="http://www.integratedesav.com/?page_id=152">Security services &rarr;</a>
         </article>
         <article class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2" fill="#0f1b33"/><rect x="8" y="19" width="8" height="2" rx="1" fill="#f5b700"/><path d="M10 7.500 L15 10.500 L10 13.500 Z" fill="#f5b700"/></svg></div>
@@ -345,6 +372,7 @@
             <li>Commercial audio for gyms and restaurants</li>
             <li>Video walls and commercial signage</li>
           </ul>
+          <a class="more" href="http://www.integratedesav.com/?page_id=156">Audio and video services &rarr;</a>
         </article>
         <article class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 L22 12 H19 V21 H5 V12 H2 Z" fill="#5b6b8a"/><circle cx="12" cy="15" r="3" fill="#ffffff"/></svg></div>
@@ -358,11 +386,30 @@
             <li>Gate and garage door control</li>
             <li>Security system and CCTV integration</li>
           </ul>
+          <a class="more" href="http://www.integratedesav.com/?page_id=160">Whole house automation &rarr;</a>
         </article>
       </div>
+      <ul class="galleries">
+        <li class="label">Photo galleries</li>
+        <li><a href="http://www.integratedesav.com/?page_id=59">Electrical Photos</a></li>
+        <li><a href="http://www.integratedesav.com/?page_id=61">Security Photos</a></li>
+        <li><a href="http://www.integratedesav.com/?page_id=64">Audio/Video Photos</a></li>
+        <li><a href="http://www.integratedesav.com/?page_id=66">Networking Photos</a></li>
+        <li><a href="http://www.integratedesav.com/?page_id=234">Window Treatment Photos</a></li>
+      </ul>
     </div>
   </section>
 
+  <section id="work" style="padding:48px 20px;background:#0f1a30">
+    <div style="max-width:1080px;margin:0 auto">
+      <h2 style="color:#fff;margin:0 0 20px">Recent work.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <a href="http://www.integratedesav.com/?page_id=59"><img src="img/conference-room.jpg" alt="Conference room lighting and audio video install" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block"></a>
+        <a href="http://www.integratedesav.com/?page_id=61"><img src="img/operations-center.jpg" alt="Security operations center install" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block"></a>
+        <a href="http://www.integratedesav.com/?page_id=59"><img src="img/patio-lighting.jpg" alt="Patio lighting install" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block"></a>
+      </div>
+    </div>
+  </section>
   <section class="why" id="why">
     <div class="wrap">
       <div class="section-head">
@@ -402,6 +449,7 @@
           <p>We provide services for both new construction and existing markets.</p>
         </div>
       </div>
+      <a class="more-link" href="http://www.integratedesav.com/?page_id=50">More about us &rarr;</a>
     </div>
   </section>
 
@@ -434,17 +482,16 @@
       <div>
         <p class="kicker">Contact us</p>
         <h2>Tell us what you need wired, secured or connected.</h2>
-        <p class="lead">Call during office hours, or email the details and we will get back to you.</p>
+        <p class="lead">Call during office hours, or send us a message through our contact page.</p>
         <div class="contact-actions">
           <a class="btn" href="tel:+19134410203">Call 913-441-0203</a>
-          <a class="btn dark" href="mailto:info@integratedesav.com?subject=Service%20request">Email us</a>
+          <a class="btn dark" href="http://www.integratedesav.com/?page_id=68">Send us a message</a>
         </div>
       </div>
       <div class="details">
         <dl>
           <div class="detail"><dt>Phone</dt><dd><a href="tel:+19134410203">913-441-0203</a></dd></div>
           <div class="detail"><dt>Second line</dt><dd><a href="tel:+17854231050">785-423-1050</a></dd></div>
-          <div class="detail"><dt>Email</dt><dd><a href="mailto:info@integratedesav.com">info@integratedesav.com</a></dd></div>
           <div class="detail"><dt>Location</dt><dd>Shawnee, KS 66226</dd></div>
           <div class="detail"><dt>Hours</dt><dd>Monday to Friday, 8:00 to 5:30 PM</dd></div>
         </dl>
@@ -457,9 +504,10 @@
 <footer>
   <div class="wrap">
     <span>Integrated Electric &amp; Security &middot; Shawnee, KS 66226</span>
-    <span>913-441-0203 &middot; info@integratedesav.com</span>
+    <span><a href="tel:+19134410203">913-441-0203</a> &middot; <a href="mailto:info@integratedesav.com">info@integratedesav.com</a></span>
   </div>
 </footer>
 
+<img src="https://hits.sh/sultanwebstudio.github.io/p/integrated-electric.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
 </body>
 </html>
